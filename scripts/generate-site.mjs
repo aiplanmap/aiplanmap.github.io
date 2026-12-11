@@ -1138,7 +1138,7 @@ function layout({ pagePath, title, description, keywords, navKey, crumbs, jsonld
   return `<!doctype html>
 <html lang="${SITE.lang}">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${pagePath === '/' ? '\n<meta name="msvalidate.01" content="3F3A2BFC1FA1ACE91A81E2952DF2CA97" />' : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
