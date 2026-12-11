@@ -27,7 +27,7 @@ async function fetchProduct(product) {
   const res = await fetch(url, {
     headers: {
       accept: 'application/json',
-      'user-agent': 'aiplanatlas-build/1.0 (+https://aiplanatlas.github.io/)',
+      'user-agent': 'aiplanmap-build/1.0 (+https://aiplanmap.github.io/)',
     },
     signal: AbortSignal.timeout(45_000),
   });

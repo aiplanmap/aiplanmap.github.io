@@ -1,4 +1,4 @@
-# NOTES — 订阅价图 / aiplanatlas.github.io
+# NOTES — 订阅价图 / aiplanmap.github.io
 
 Satellite site #2 for hvoyai.com. Chinese-language **price atlas of official AI
 subscriptions**: ChatGPT, Claude and Gemini plan prices in every region, converted to
@@ -198,7 +198,7 @@ generator, it reloads `reference/*.json` and recomputes every minimum.
   lowest-country name; row counts equal recomputed availability (ChatGPT 75, Claude 75,
   Gemini 74/70 depending on plan). 75 regions indexed; 76 have at least one quote.
 - **Titles:** 21 unique; all contain a 2026/count or region signal; canonical =
-  `https://aiplanatlas.github.io<path>` on every page; hreflang `zh-CN` + `x-default`;
+  `https://aiplanmap.github.io<path>` on every page; hreflang `zh-CN` + `x-default`;
   `html lang="zh-CN"`.
 - **Schema:** JSON-LD parses on all 21 pages and is typed per page: WebSite +
   WebPage + ItemList + FAQPage (home), CollectionPage + ItemList + BreadcrumbList +

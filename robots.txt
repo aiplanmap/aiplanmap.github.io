@@ -16,4 +16,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://aiplanatlas.github.io/sitemap.xml
+Sitemap: https://aiplanmap.github.io/sitemap.xml

@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 const SITE = {
   name: '订阅价图',
   latin: 'AI PLAN PRICE ATLAS',
-  origin: 'https://aiplanatlas.github.io',
+  origin: 'https://aiplanmap.github.io',
   lang: 'zh-CN',
   buildNote: '每日重建；页面在构建时生成，不在浏览器里请求数据。',
   hvoyai: 'https://www.hvoyai.com/',

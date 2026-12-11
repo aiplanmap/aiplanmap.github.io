@@ -16,7 +16,7 @@ import { codingErrors, expectedPlanPaths, CODING_DATE, RELAY_DATE } from './codi
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE_ORIGIN = 'https://aiplanatlas.github.io';
+const SITE_ORIGIN = 'https://aiplanmap.github.io';
 const MIN_PLANS = 8;
 
 /* ------------------------------------------------------------------ */
