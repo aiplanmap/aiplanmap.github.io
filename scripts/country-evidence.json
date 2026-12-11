@@ -1,0 +1,31 @@
+{
+  "about": "Query evidence for /country/ pages, extracted 2026-12-08 from hvoyai-gsc-queries.csv (GSC) and hvoyai-bing-keywords.csv (Bing). Queries containing 中转/api are excluded. Read by generate-site.mjs (which pages to build) and verify-build.mjs (which pages must exist). Edit this file, not the generator, when new query data arrives.",
+  "extractedFrom": ["hvoyai-gsc-queries.csv", "hvoyai-bing-keywords.csv"],
+  "comboRule": {
+    "minImpressions": 500,
+    "minPlanLevelImpressions": 100,
+    "note": "A product x country page is built only when the queries naming both the country and the product total >= minImpressions AND the plan-level subset (queries naming plus/pro/go/ultra/max) totals >= minPlanLevelImpressions. Plan-level demand is what the country page cannot fully answer; below this the country page covers the intent and an extra page would be a near-duplicate."
+  },
+  "countries": {
+    "PH": { "slug": "ph", "impressions": 1470, "clicks": 203, "topQuery": "菲律宾gpt价格", "topQueryImpressions": 237, "topQueryPosition": 2.45 },
+    "TR": { "slug": "tr", "impressions": 260, "clicks": 45, "topQuery": "土耳其 chatgpt 价格", "topQueryImpressions": 49, "topQueryPosition": 3.59 },
+    "BO": { "slug": "bo", "impressions": 108, "clicks": 29, "topQuery": "玻利维亚gpt价格", "topQueryImpressions": 41, "topQueryPosition": 1.88 },
+    "JP": { "slug": "jp", "impressions": 478, "clicks": 54, "topQuery": "日区gpt价格", "topQueryImpressions": 131, "topQueryPosition": 2.83 },
+    "SG": { "slug": "sg", "impressions": 131, "clicks": 11, "topQuery": "新加坡gpt价格", "topQueryImpressions": 54, "topQueryPosition": 5.61 }
+  },
+  "combos": {
+    "PH:chatgpt": { "queries": 25, "impressions": 1470, "clicks": 203, "planLevelImpressions": 180, "planLevelQueries": ["菲律宾gpt pro价格 111", "菲律宾 chatgpt plus 价格 43", "菲律宾 chatgpt pro 17", "gpt pro 菲律宾 9"] },
+    "JP:chatgpt": { "queries": 8, "impressions": 425, "clicks": 53, "planLevelImpressions": 18, "planLevelQueries": ["日区gpt plus价格 18"] },
+    "TR:chatgpt": { "queries": 10, "impressions": 213, "clicks": 38, "planLevelImpressions": 57, "planLevelQueries": ["土耳其 gpt plus 价格 23", "chatgpt pro 土耳其 价格 23", "土区gpt pro价格 11"] },
+    "SG:chatgpt": { "queries": 3, "impressions": 131, "clicks": 11, "planLevelImpressions": 0, "planLevelQueries": [] },
+    "BO:chatgpt": { "queries": 4, "impressions": 105, "clicks": 29, "planLevelImpressions": 0, "planLevelQueries": [] },
+    "JP:gemini": { "queries": 2, "impressions": 53, "clicks": 1, "planLevelImpressions": 0, "planLevelQueries": [] },
+    "TR:gemini": { "queries": 5, "impressions": 47, "clicks": 7, "planLevelImpressions": 0, "planLevelQueries": [] },
+    "BO:gemini": { "queries": 1, "impressions": 3, "clicks": 0, "planLevelImpressions": 0, "planLevelQueries": [] }
+  },
+  "lowPriceZone": {
+    "impressions": 620,
+    "clicks": 105,
+    "queries": ["gpt低价区 207", "chatgpt低价区 151", "chatgpt 低价区 63", "gpt哪个区最便宜 52", "chatgpt pro 哪个 国家 最 便宜 40", "gpt 低价区 30", "gpt最便宜的地区 20", "哪个 区 的 chatgpt 最 便宜 18", "哪个地区的gpt最便宜 13", "gemini 低价区 12", "gpt哪个区便宜 10", "chatgpt 最便宜的国家 4"]
+  }
+}

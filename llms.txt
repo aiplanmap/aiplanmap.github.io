@@ -1,0 +1,93 @@
+# 订阅价图 — AI PLAN PRICE ATLAS
+
+> 中文的官方 AI 订阅价格图。ChatGPT、Claude、Gemini 共 12 个官方套餐在 76 个地区的本地标价与人民币折算，每日重建，完全静态。
+
+## 关键事实
+
+- 覆盖 12 个官方套餐、76 个地区、888 个套餐-地区组合、1,636 条渠道报价。
+- 价格核验日期 2026-12-07；汇率日期 2026-12-07。
+- ChatGPT Plus 全球最低 ¥102.02/月（菲律宾），美国 ¥133.31/月。
+- Claude Pro 全球最低 ¥118.31/月（巴基斯坦），美国 ¥133.31/月。
+- Gemini AI Plus 全球最低 ¥19.45/月（玻利维亚），美国 ¥33.26/月。
+- 全部套餐里最便宜的月费是 ¥19.45（Gemini Google AI Plus，玻利维亚）。
+- 每个套餐在每个地区取官网直购与应用内购中的较低价，按数据源当日汇率折成人民币。
+- 数据来源：hvoyai 官方订阅价格接口（https://www.hvoyai.com/）。
+
+## 主要页面
+
+- [总览](https://aiplanatlas.github.io/) — 12 个套餐、76 个地区的价格对比
+- [ChatGPT 订阅价格](https://aiplanatlas.github.io/chatgpt/) — 五个档位的各区域价格
+- [Claude 订阅价格](https://aiplanatlas.github.io/claude/) — Pro、Max 5x、Max 20x
+- [Gemini 订阅价格](https://aiplanatlas.github.io/gemini/) — AI Plus、AI Pro、AI Ultra 100/200
+- [哪个地区最便宜](https://aiplanatlas.github.io/cheapest/) — 地区价格指数排名（美国 = 100）
+- [Coding Plan 对比](https://aiplanatlas.github.io/plan/) — 18 家国内编程套餐与 token 套餐的价格对比
+- [数据方法](https://aiplanatlas.github.io/method/) — 取价、汇率与已知限制
+
+## 全部套餐
+
+- [ChatGPT ChatGPT Go](https://aiplanatlas.github.io/chatgpt/go/) — 全球最低 ¥23.89（埃及）
+- [ChatGPT ChatGPT Plus](https://aiplanatlas.github.io/chatgpt/plus/) — 全球最低 ¥102.02（菲律宾）
+- [ChatGPT ChatGPT Pro 100](https://aiplanatlas.github.io/chatgpt/pro-100/) — 全球最低 ¥559.15（智利）
+- [ChatGPT ChatGPT Pro 200](https://aiplanatlas.github.io/chatgpt/pro-200/) — 全球最低 ¥926.49（菲律宾）
+- [ChatGPT ChatGPT Pro 500](https://aiplanatlas.github.io/chatgpt/pro-500/) — 全球最低 ¥2,774.62（智利）
+- [Claude Claude Pro](https://aiplanatlas.github.io/claude/pro/) — 全球最低 ¥118.31（巴基斯坦）
+- [Claude Claude Max 5x](https://aiplanatlas.github.io/claude/max-5x/) — 全球最低 ¥626.04（新西兰）
+- [Claude Claude Max 20x](https://aiplanatlas.github.io/claude/max-20x/) — 全球最低 ¥1,252.11（新西兰）
+- [Gemini Google AI Plus](https://aiplanatlas.github.io/gemini/ai-plus/) — 全球最低 ¥19.45（玻利维亚）
+- [Gemini Google AI Pro](https://aiplanatlas.github.io/gemini/ai-pro/) — 全球最低 ¥77.81（玻利维亚）
+- [Gemini Google AI Ultra 100](https://aiplanatlas.github.io/gemini/ai-ultra-100/) — 全球最低 ¥467.24（印度）
+- [Gemini Google AI Ultra 200](https://aiplanatlas.github.io/gemini/ai-ultra/) — 全球最低 ¥778.13（玻利维亚）
+
+## 按国家
+
+- [菲律宾 GPT 价格](https://aiplanatlas.github.io/country/ph/) — 菲律宾全部套餐的原币价与人民币折算，价格指数 87（美国 = 100）
+- [土耳其 ChatGPT 价格](https://aiplanatlas.github.io/country/tr/) — 土耳其全部套餐的原币价与人民币折算，价格指数 92（美国 = 100）
+- [日区 GPT 价格](https://aiplanatlas.github.io/country/jp/) — 日本全部套餐的原币价与人民币折算，价格指数 94（美国 = 100）
+- [玻利维亚 GPT 价格](https://aiplanatlas.github.io/country/bo/) — 玻利维亚全部套餐的原币价与人民币折算，价格指数 86（美国 = 100）
+- [新加坡 GPT 价格](https://aiplanatlas.github.io/country/sg/) — 新加坡全部套餐的原币价与人民币折算，价格指数 105（美国 = 100）
+- [菲律宾 ChatGPT Plus / Pro 价格](https://aiplanatlas.github.io/country/ph/chatgpt/) — 官网与 App Store 逐档报价
+
+## 国内编程套餐
+
+18 家国内厂商、71 个在售编程套餐与 token 套餐，标价人民币。额度标注“估算”的由公布额度换算而来；“首月”价格只在第一个月有效。数据核验日期 2026-12-09。
+
+- [Kimi Coding Plan 价格](https://aiplanatlas.github.io/plan/kimi/) — 4 个在售档位
+- [Kimi用量计算器](https://aiplanatlas.github.io/plan/kimi/calc/) — 按月用量折算每百万 token 成本
+- [Tencent Token Plan 价格](https://aiplanatlas.github.io/plan/tencent/) — 9 个在售档位
+- [腾讯云用量计算器](https://aiplanatlas.github.io/plan/tencent/calc/) — 按月用量折算每百万 token 成本
+- [华为云 Token Plan 价格](https://aiplanatlas.github.io/plan/huawei/) — 4 个在售档位
+- [华为云用量计算器](https://aiplanatlas.github.io/plan/huawei/calc/) — 按月用量折算每百万 token 成本
+- [Volcengine Ark Coding Plan 价格](https://aiplanatlas.github.io/plan/volcengine-ark/) — 6 个在售档位
+- [火山方舟用量计算器](https://aiplanatlas.github.io/plan/volcengine-ark/calc/) — 按月用量折算每百万 token 成本
+- [Baidu Qianfan Token Plan 价格](https://aiplanatlas.github.io/plan/baidu-qianfan/) — 4 个在售档位
+- [百度千帆用量计算器](https://aiplanatlas.github.io/plan/baidu-qianfan/calc/) — 按月用量折算每百万 token 成本
+- [智谱 Coding Plan 价格](https://aiplanatlas.github.io/plan/zhipu/) — 3 个在售档位
+- [智谱用量计算器](https://aiplanatlas.github.io/plan/zhipu/calc/) — 按月用量折算每百万 token 成本
+- [阿里云百炼 Coding Plan 价格](https://aiplanatlas.github.io/plan/aliyun-bailian/) — 5 个在售档位
+- [阿里云百炼用量计算器](https://aiplanatlas.github.io/plan/aliyun-bailian/calc/) — 按月用量折算每百万 token 成本
+- [MiniMax Token Plan 价格](https://aiplanatlas.github.io/plan/minimax/) — 6 个在售档位
+- [MiniMax用量计算器](https://aiplanatlas.github.io/plan/minimax/calc/) — 按月用量折算每百万 token 成本
+- [阶跃星辰 Coding Plan 价格](https://aiplanatlas.github.io/plan/stepfun/) — 6 个在售档位
+- [阶跃星辰用量计算器](https://aiplanatlas.github.io/plan/stepfun/calc/) — 按月用量折算每百万 token 成本
+- [小米 MiMo Token Plan 价格](https://aiplanatlas.github.io/plan/xiaomi-mimo/) — 4 个在售档位
+- [小米 MiMo用量计算器](https://aiplanatlas.github.io/plan/xiaomi-mimo/calc/) — 按月用量折算每百万 token 成本
+- [移动云 Coding Plan 价格](https://aiplanatlas.github.io/plan/mobilecloud/) — 2 个在售档位
+- [移动云用量计算器](https://aiplanatlas.github.io/plan/mobilecloud/calc/) — 按月用量折算每百万 token 成本
+- [京东云 Coding Plan 价格](https://aiplanatlas.github.io/plan/jdcloud/) — 2 个在售档位
+- [京东云用量计算器](https://aiplanatlas.github.io/plan/jdcloud/calc/) — 按月用量折算每百万 token 成本
+- [商汤 Token Plan 价格](https://aiplanatlas.github.io/plan/sensetime/) — 1 个在售档位
+- [商汤用量计算器](https://aiplanatlas.github.io/plan/sensetime/calc/) — 按月用量折算每百万 token 成本
+- [科大讯飞 Coding Plan 价格](https://aiplanatlas.github.io/plan/iflytek/) — 2 个在售档位
+- [科大讯飞用量计算器](https://aiplanatlas.github.io/plan/iflytek/calc/) — 按月用量折算每百万 token 成本
+- [优云 Coding Plan 价格](https://aiplanatlas.github.io/plan/youyun/) — 6 个在售档位
+- [优云用量计算器](https://aiplanatlas.github.io/plan/youyun/calc/) — 按月用量折算每百万 token 成本
+- [联通云 Token Plan 价格](https://aiplanatlas.github.io/plan/unicom/) — 3 个在售档位
+- [联通云用量计算器](https://aiplanatlas.github.io/plan/unicom/calc/) — 按月用量折算每百万 token 成本
+- [TaoToken Coding Plan 价格](https://aiplanatlas.github.io/plan/taotoken/) — 3 个在售档位
+- [TaoToken用量计算器](https://aiplanatlas.github.io/plan/taotoken/calc/) — 按月用量折算每百万 token 成本
+- [摩尔线程 Coding Plan 价格](https://aiplanatlas.github.io/plan/mthreads/) — 1 个在售档位
+- [摩尔线程用量计算器](https://aiplanatlas.github.io/plan/mthreads/calc/) — 按月用量折算每百万 token 成本
+
+## 说明
+
+本页面对应 61 个静态 HTML 页面，站点地图见 https://aiplanatlas.github.io/sitemap.xml。价格与地区数量每日随数据更新。

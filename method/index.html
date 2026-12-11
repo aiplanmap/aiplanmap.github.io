@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>价格数据来源与换算方法 — 订阅价图</title>
+<meta name="description" content="本站价格来自 hvoyai 的官方订阅价格接口，覆盖 ChatGPT、Claude、Gemini 共 12 个套餐、76 个地区；每日重建，含税口径、汇率与取低规则都在这里说明。">
+<meta name="keywords" content="ai订阅价格数据来源,chatgpt价格换算,官方订阅价格方法">
+<link rel="canonical" href="https://aiplanatlas.github.io/method/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="googlebot" content="index,follow,max-image-preview:large">
+<meta name="bingbot" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#14201c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="订阅价图">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="价格数据来源与换算方法 — 订阅价图">
+<meta property="og:description" content="本站价格来自 hvoyai 的官方订阅价格接口，覆盖 ChatGPT、Claude、Gemini 共 12 个套餐、76 个地区；每日重建，含税口径、汇率与取低规则都在这里说明。">
+<meta property="og:url" content="https://aiplanatlas.github.io/method/">
+<meta property="og:image" content="https://aiplanatlas.github.io/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="价格数据来源与换算方法 — 订阅价图">
+<meta name="twitter:description" content="本站价格来自 hvoyai 的官方订阅价格接口，覆盖 ChatGPT、Claude、Gemini 共 12 个套餐、76 个地区；每日重建，含税口径、汇率与取低规则都在这里说明。">
+<meta name="twitter:image" content="https://aiplanatlas.github.io/og-image.svg">
+<link rel="alternate" hreflang="zh-CN" href="https://aiplanatlas.github.io/method/">
+<link rel="alternate" hreflang="x-default" href="https://aiplanatlas.github.io/method/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"价格数据来源与换算方法 — 订阅价图","url":"https://aiplanatlas.github.io/method/","inLanguage":"zh-CN","dateModified":"2026-12-07","isPartOf":{"@type":"WebSite","name":"订阅价图","url":"https://aiplanatlas.github.io/"},"description":"本站价格来自 hvoyai 的官方订阅价格接口，覆盖 ChatGPT、Claude、Gemini 共 12 个套餐、76 个地区；每日重建，含税口径、汇率与取低规则都在这里说明。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"总览","item":"https://aiplanatlas.github.io/"},{"@type":"ListItem","position":2,"name":"数据方法","item":"https://aiplanatlas.github.io/method/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"AI 官方订阅价格数据集","description":"ChatGPT、Claude、Gemini 共 12 个官方套餐在 76 个地区的月费、渠道报价与人民币折算，含取价与汇率口径说明。","url":"https://aiplanatlas.github.io/method/","inLanguage":"zh-CN","dateModified":"2026-12-07","temporalCoverage":"2026-12-07","license":"https://www.hvoyai.com/","creator":{"@type":"Organization","name":"hvoyai","url":"https://www.hvoyai.com/"},"isBasedOn":"https://www.hvoyai.com/","spatialCoverage":{"@type":"Place","name":"76 个地区"},"variableMeasured":[{"@type":"PropertyValue","name":"本地货币月费"},{"@type":"PropertyValue","name":"人民币折算月费"},{"@type":"PropertyValue","name":"汇率"},{"@type":"PropertyValue","name":"渠道（官网直购 / 应用内购）"}]}</script>
+<script data-analytics="baidu-tongji">
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?eb76271c887971c9180773581cfcdc00";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">¥</span>
+      <span class="brand-text"><strong>订阅价图</strong><small>AI PLAN PRICE ATLAS</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="/">总览</a><a href="/chatgpt/">ChatGPT</a><a href="/claude/">Claude</a><a href="/gemini/">Gemini</a><a href="/cheapest/">最低地区</a><a href="/plan/">编程套餐</a><a href="/method/" aria-current="page">方法</a></nav>
+  </div>
+</header>
+<nav class="crumbs" aria-label="面包屑"><div class="wrap"><ol><li><a href="/">总览</a></li><li aria-current="page">数据方法</li></ol></div></nav>
+<main id="main">
+<div class="wrap">
+<header class="page-head">
+  <p class="eyebrow">METHOD · 2026-12-07</p>
+  <h1>这些价格是怎么来的</h1>
+  <div class="answer-first"><p class="lede">本站只做一件事：把 ChatGPT、Claude、Gemini 的官方订阅标价按地区摊开，统一折成人民币。覆盖 12 个套餐、76 个地区；价格核验日期 2026-12-07，汇率日期 2026-12-07。下面是完整的数据口径，方便你核对每一个数字。</p>
+  <div class="meta-line"><span>套餐 <b>12</b></span><span>地区 <b>76</b></span><span>汇率日期 <b>2026-12-07</b></span></div></div>
+</header>
+
+<div class="prose">
+  <h2>数据来源</h2>
+  <p>价格来自 hvoyai 的官方订阅价格接口（official-ai-plans，version 2），覆盖三个产品：ChatGPT（5 个套餐）、Claude（3 个套餐）、Gemini（4 个套餐）。每次同步取得三份 JSON，包含每个套餐在每个地区的本地货币标价、含税/不含税金额、汇率与价格核验时间。</p>
+  <p>本站在构建时把这些数据烘焙进静态 HTML；页面不在浏览器里请求任何数据，也不依赖客户端脚本。每天一次同步、重建、发布。</p>
+
+  <h2>取价规则</h2>
+  <ul>
+    <li>每个“套餐 × 地区”取官网直购（web_direct）与应用内购（app_store）中的较低价；两者的差额通常来自应用商店抽成与本地定价。</li>
+    <li>只统计状态为 available 的报价；无报价的地区留空，不用估算值补齐。</li>
+    <li>人民币金额优先采用数据源的含税终价（finalMonthlyCny）；能识别含税金额时采用含税口径，税率未知时按标价计，不做估算。</li>
+    <li>汇率采用数据源给出的 fxRateToCny，汇率日期为 2026-12-07。汇率每天变化，跨日对比请以当天页面为准。</li>
+  </ul>
+
+  <h2>价格指数</h2>
+  <p>对每个地区、每个有报价的套餐，用当地折合人民币价除以该套餐的美国价，再取平均并乘以 100。美国 = 100；低于 100 表示整体比美国便宜。只统计至少 8 个套餐有报价的地区（当前 75 个），样本不足的地区不排名。</p>
+
+  <h2>已知限制</h2>
+  <ul>
+    <li>含税口径并不完全统一：美国标价通常不含销售税，欧洲与日本通常含税。横向比较适合看趋势，不等于结账页金额。</li>
+    <li>本地标价与汇率都可能调整；数据源的核验时间与汇率日期分别标在页脚，页面生成时间不作为价格时间。</li>
+    <li>部分套餐只覆盖 70 个地区（Gemini AI Plus、AI Ultra 100），覆盖数少于其他套餐，指数计算会因此少一个样本。</li>
+    <li>本站只对比官方订阅标价，不评估功能额度、模型版本、账号风控或支付可行性。</li>
+  </ul>
+
+  <h2>更新与纠错</h2>
+  <p>每天 03:10 UTC 左右同步并重建。若某个地区的价格与官方页面不一致，通常是数据源尚未更新或含税口径不同；以官方结账页为准。数据源本身每天重新核验一次，页面底部的“价格验证”字段是核验日期。</p>
+
+  <h2>与厂商的关系</h2>
+  <p>本站与 OpenAI、Anthropic、Google 均无隶属关系，不销售订阅、不提供代购。品牌名称仅用于指代对应的产品。价格数据经 hvoyai 授权使用；实时价格与中转站对比见 <a href="https://www.hvoyai.com/">hvoyai</a>。</p>
+</div>
+
+<div class="cta">
+  <p><b>想核对某一条报价？</b>每个套餐页都同时列出当地货币金额与人民币折算，方便逐条对照。想知道同一模型按 token 计价的实际 API 单价，看 hvoyai 的模型报价榜。</p>
+  <a href="/cheapest/">看全部地区价格指数 →</a>
+  <a href="https://www.hvoyai.com/leaderboard/">看全部模型的 API 报价榜 →</a>
+</div>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <h2>关于</h2>
+        <p>订阅价图把 ChatGPT、Claude、Gemini 的官方订阅标价按地区摊开，统一折成人民币。不卖订阅、不做代购，只公开价格与方法。</p>
+        <p>价格数据来自 hvoyai 官方订阅价格接口；与 OpenAI、Anthropic、Google 无隶属关系。</p>
+      </div>
+      <div>
+        <h2>目录</h2>
+        <ul>
+          <li><a href="/chatgpt/">ChatGPT 订阅价格</a></li>
+          <li><a href="/claude/">Claude 订阅价格</a></li>
+          <li><a href="/gemini/">Gemini 订阅价格</a></li>
+          <li><a href="/cheapest/">最便宜的地区</a></li>
+          <li><a href="/plan/">国内编程套餐对比</a></li>
+          <li><a href="/method/">数据方法</a></li>
+          <li><a href="/country/ph/">菲律宾 GPT 价格</a></li>
+          <li><a href="/country/tr/">土耳其 ChatGPT 价格</a></li>
+          <li><a href="/country/jp/">日区 GPT 价格</a></li>
+          <li><a href="/country/bo/">玻利维亚 GPT 价格</a></li>
+          <li><a href="/country/sg/">新加坡 GPT 价格</a></li>
+          <li><a href="/country/ph/chatgpt/">菲律宾 ChatGPT Plus / Pro 价格</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>数据</h2>
+        <ul>
+          <li>价格验证：2026-12-07</li>
+          <li>汇率日期：2026-12-07</li>
+          <li>覆盖：12 个套餐 / 76 个地区</li>
+          <li><a href="https://www.hvoyai.com/">hvoyai · 官方订阅实时比价</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>订阅价图 · AI PLAN PRICE ATLAS</span>
+      <span>每日重建；页面在构建时生成，不在浏览器里请求数据。</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
