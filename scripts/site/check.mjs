@@ -34,6 +34,27 @@ export function verify(data, pages, output, root) {
       JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'][0].url,
       origin + url,
     );
+    const english = url.startsWith('/en/');
+    const counterpart = english ? url.slice(3) : '/en' + url;
+    assert(html.includes(`<html lang="${english ? 'en' : 'zh-CN'}">`), url);
+    if (english || pages.has(counterpart)) {
+      assert(pages.has(counterpart), url);
+      const zh = english ? counterpart : url;
+      for (const [lang, path] of [
+        ['zh-CN', zh],
+        ['en', '/en' + zh],
+        ['x-default', '/en' + zh],
+      ]) {
+        assert(
+          html.includes(`hreflang="${lang}" href="${origin + path}"`),
+          `missing ${lang} alternate: ${url}`,
+        );
+      }
+      const switcher = html.match(/class="language" lang="[^"]+" href="([^"]+)"/);
+      assert(switcher && new URL(switcher[1], origin + url).pathname === counterpart, url);
+    }
+    if (english)
+      assert(!/[一-龥]/.test(html.split('<main')[1].split('</main>')[0]), `untranslated copy: ${url}`);
     const targets = new Set();
     for (const [, attr, href] of html.matchAll(/\b(href|src)="([^"]+)"/g)) {
       const u = new URL(href.replaceAll('&amp;', '&'), origin + url);

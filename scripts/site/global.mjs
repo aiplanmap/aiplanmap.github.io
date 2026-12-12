@@ -1,3 +1,4 @@
+import { benefits, sourceFor, focusMarkets } from './benefits.mjs';
 import {
   page,
   brands,
@@ -6,6 +7,7 @@ import {
   link,
   links,
   out,
+  recharge,
   section,
   table,
   planLink,
@@ -92,6 +94,28 @@ export function matrix(plans, codes, regions, anchors = false) {
     'matrix',
   );
 }
+function planBenefit(key, p) {
+  const benefit = benefits[key]?.[p.id];
+  if (!benefit) return '';
+  return `<p>${e(benefit[0])} ${out(sourceFor(p), '官方权益说明')}</p>`;
+}
+function guideLinks(key, p) {
+  const items =
+    key === 'chatgpt'
+      ? [
+          ['/chatgpt/', 'ChatGPT 套餐与权益'],
+          ['/chatgpt/pro/', 'Pro 三档怎么选'],
+          ['/compare/chatgpt-go-vs-plus/', 'Go 和 Plus 的区别'],
+          ['/compare/chatgpt-plus-vs-pro/', 'Plus 升级到 Pro'],
+        ]
+      : [
+          ['/claude/', 'Claude 套餐与权益'],
+          ['/claude/code/', 'Claude Code 订阅与限额'],
+          ['/compare/claude-pro-vs-max/', 'Pro 和 Max 的区别'],
+          ['/claude/max-20x/', 'Max 20x 更名说明'],
+        ];
+  return links(items.filter(([href]) => href !== p.path));
+}
 export function globalPages({ offers, regions, globalDate, fxDate }) {
   const sub = '/subscriptions/',
     area = '/regions/',
@@ -102,7 +126,7 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
     sub,
     'ChatGPT、Gemini、Claude 全球订阅价格对比',
     `${offers.length} 个订阅套餐，覆盖 ${regions.size} 个地区。选择套餐查看当地标价、官网和 App Store 报价。`,
-    links(hubs) +
+    links([...hubs, recharge]) +
       section('全球月费一览', subscriptionTable(offers) + dateNote, [low, '低价排行 →']) +
       section('按地区查询', countryNav(regions), [area, '全部地区 →']),
     globalDate,
@@ -117,50 +141,52 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
     ]);
     const first = group[0],
       q = best(first);
-    page(
-      path,
-      sub,
-      `${brand} 订阅价格与购买渠道`,
-      `${brand} 共 ${group.length} 档，${first.name} 在${q.region}的月费为 ${money(q.price)}，美国为 ${money(best(first, 'US').price)}。`,
-      nav +
-        section('选一个套餐查价', subscriptionTable(group, '', true) + dateNote) +
-        section('常查地区月费', matrix(group, featured.slice(0, 7), regions)) +
-        source(key),
-      globalDate,
-      [],
-      brand,
-    );
-    page(
-      path + 'compare/',
-      sub,
-      `${brand} 套餐对比：各档月费与升级差价`,
-      `${group.map((p) => p.name.replace(brand + ' ', '')).join('、')} 的美国月费及不同地区价格。升级差价按美国相邻两档月费计算。`,
-      section(
-        '每月多花多少钱？',
-        table(
-          ['套餐', '美国月费', '比前一档多付', '最低地区'],
-          group.map(
-            (p, i) =>
-              `<tr><td>${planLink(p)}</td><td>${money(best(p, 'US').price)}</td><td>${i ? money(best(p, 'US').price - best(group[i - 1], 'US').price) : '起步档'}</td><td>${regionLink(best(p))}</td></tr>`,
+    if (key === 'gemini')
+      page(
+        path,
+        sub,
+        `${brand} 订阅价格与购买渠道`,
+        `${brand} 共 ${group.length} 档，${first.name} 在${q.region}的月费为 ${money(q.price)}，美国为 ${money(best(first, 'US').price)}。`,
+        nav +
+          section('选一个套餐查价', subscriptionTable(group, '', true) + dateNote, recharge) +
+          section('常查地区月费', matrix(group, featured.slice(0, 7), regions)) +
+          source(key),
+        globalDate,
+        [],
+        brand,
+      );
+    if (key === 'gemini')
+      page(
+        path + 'compare/',
+        sub,
+        `${brand} 套餐对比：各档月费与升级差价`,
+        `${group.map((p) => p.name.replace(brand + ' ', '')).join('、')} 的美国月费及不同地区价格。升级差价按美国相邻两档月费计算。`,
+        section(
+          '每月多花多少钱？',
+          table(
+            ['套餐', '美国月费', '比前一档多付', '最低地区'],
+            group.map(
+              (p, i) =>
+                `<tr><td>${planLink(p)}</td><td>${money(best(p, 'US').price)}</td><td>${i ? money(best(p, 'US').price - best(group[i - 1], 'US').price) : '起步档'}</td><td>${regionLink(best(p))}</td></tr>`,
+            ),
+            'matrix',
           ),
-          'matrix',
-        ),
-      ) +
-        section('同一地区的各档价格', matrix(group, featured, regions) + dateNote, [
-          path + 'cheapest/',
-          '查低价地区 →',
-        ]),
-      globalDate,
-      [[path, brand]],
-      '套餐对比',
-    );
+        ) +
+          section('同一地区的各档价格', matrix(group, featured, regions) + dateNote, [
+            path + 'cheapest/',
+            '查低价地区 →',
+          ]),
+        globalDate,
+        [[path, brand]],
+        '套餐对比',
+      );
     page(
       path + 'cheapest/',
       low,
-      `${brand} 哪个地区最便宜？`,
+      `${brand} 哪个地区最便宜？全球订阅低价区排行`,
       `${brand} 每档取价格最低的五个不同地区。${first.name} 目前收录的最低标价为 ${q.region} ${q.local}。`,
       section('按月费从低到高', lowTable(group, 5) + dateNote, [path, '全部套餐 →']) +
-        section('逐档核对渠道', links(group.map((p) => [p.path, p.name]))),
+        section('逐档核对渠道', links(group.map((p) => [p.path, p.name])), recharge),
       globalDate,
     );
     for (const p of group) {
@@ -170,9 +196,13 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
       page(
         p.path,
         sub,
-        `${p.name} 全球价格对比：${count(p)} 个地区`,
+        `${p.name} 订阅价格：全球 ${count(p)} 个地区与渠道对比`,
         `${p.name} 在${q.region}的${q.channel}标价为 ${q.local}，约 ${money(q.price)}/月；美国为 ${money(us.price)}/月。`,
         `<div class="actions">${pick(p)}${link(path + 'compare/', `对比 ${brand} 各档`)}${link(path + 'cheapest/', '低价排行')}</div>` +
+          planBenefit(key, p) +
+          (p.path === '/claude/ultra/'
+            ? `<p>地区价格沿用更名前的档位记录。${link('/claude/max-20x/', '查看变更与官方说明')}</p>`
+            : '') +
           section(
             `${q.region}的订阅渠道`,
             `<p>${same.map((x) => `${e(x.channel)} ${e(x.local)}（${money(x.price)}，${e(x.tax)}）`).join('；')}。最低标价与美国相比${diff(q, us)}。</p>`,
@@ -183,8 +213,10 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
               p.quotes.map((x) => [p, x]),
               true,
             ) + dateNote,
+            recharge,
           ) +
           section('同系列其他套餐', links(group.filter((x) => x !== p).map((x) => [x.path, x.name]))) +
+          (key === 'gemini' ? '' : section('订阅前先看', guideLinks(key, p))) +
           source(key),
         globalDate,
         [[path, brand]],
@@ -198,7 +230,7 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
     '全球 AI 订阅低价区排行',
     '每个套餐单独排名，同一地区只保留较低报价。可按产品查看前五个地区，或点套餐名核对所有渠道。',
     links(hubs.map(([path, b]) => [path + 'cheapest/', b + ' 低价区'])) +
-      section('各套餐月费最低的三个地区', lowTable(offers, 3) + dateNote) +
+      section('各套餐月费最低的三个地区', lowTable(offers, 3) + dateNote, recharge) +
       section('常查地区', countryNav(regions)),
     globalDate,
   );
@@ -223,14 +255,29 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
   for (const code of featured) {
     const name = regions.get(code),
       path = countryPath(code);
-    const combos = code === 'PH' ? ['chatgpt', 'gemini', 'claude'] : [];
+    const combos = Object.keys(brands).filter(
+      (k) => focusMarkets[k]?.includes(code) || (k === 'gemini' && code === 'PH'),
+    );
     for (const product of ['', ...combos]) {
       const list = offers.filter((p) => (!product || product === p.brand) && best(p, code));
       const items = list.flatMap((p) => p.quotes.filter((q) => q.code === code).map((q) => [p, q]));
       const title = `${name}${product ? ' ' + brands[product] : ' AI'} 订阅价格`;
       const cheaper = list.filter((p) => best(p, code).price < best(p, 'US').price - 0.005).length;
-      const desc = `${name}共收录 ${list.length} 个套餐、${items.length} 条渠道报价。${code === 'US' ? '美国月费作为其他地区的比价基准。' : `其中 ${cheaper} 档的最低标价折合人民币后低于美国。`}`;
-      const children = product ? [] : combos.map((k) => [path + k + '/', name + ' ' + brands[k]]);
+      const typical = list.find((p) => p.slug === (product === 'chatgpt' ? 'plus' : 'pro'));
+      const channels = typical?.quotes.filter((q) => q.code === code) || [];
+      const sample =
+        product && channels.length
+          ? `${name} ${typical.name}：${channels.map((q) => q.channel + ' ' + q.local).join('，')}。`
+          : '';
+      const desc =
+        sample +
+        `${name}共收录 ${list.length} 个套餐、${items.length} 条渠道报价。${code === 'US' ? '美国月费作为其他地区的比价基准。' : `其中 ${cheaper} 档的最低标价折合人民币后低于美国。`}`;
+      const children = product
+        ? [
+            [`/${product}/`, brands[product] + ' 套餐与价格'],
+            [`/${product}/cheapest/`, brands[product] + ' 低价区'],
+          ]
+        : combos.map((k) => [path + k + '/', name + ' ' + brands[k]]);
       page(
         path + (product ? product + '/' : ''),
         area,

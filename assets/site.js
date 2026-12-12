@@ -37,6 +37,10 @@
     clearTimeout(notify.timer);
     notify.timer = setTimeout(() => (toast.hidden = true), 3500);
   }
+  function comparePrice(x, y, descending) {
+    if (!x || !y) return Number(!x) - Number(!y);
+    return descending ? y - x : x - y;
+  }
   for (const block of all('[data-filterable]')) {
     const tbody = $('tbody', block),
       rows = all('tr', tbody),
@@ -56,12 +60,7 @@
       }
       const sorted = rows.slice();
       if (sort.value)
-        sorted.sort((a, b) => {
-          const x = a.dataset.price,
-            y = b.dataset.price;
-          if (!x || !y) return Number(!x) - Number(!y);
-          return (Number(x) - Number(y)) * (sort.value === 'asc' ? 1 : -1);
-        });
+        sorted.sort((a, b) => comparePrice(a.dataset.price, b.dataset.price, sort.value === 'desc'));
       tbody.append(...sorted);
       $('.empty', block).hidden = count !== 0;
       $('[role="status"]', block).textContent = `${count} 条`;
@@ -72,6 +71,69 @@
       apply();
     };
     apply();
+  }
+  const english = document.documentElement.lang === 'en';
+  for (const block of all('[data-markets]')) {
+    const market = $('[data-market]', block),
+      store = $('[data-store]', block);
+    if (!market) continue;
+    const rows = all('tbody tr[data-code]', block);
+    const filter = () => {
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !!(
+          (market.value && row.dataset.code !== market.value) ||
+          (store?.value && row.dataset.store !== store.value)
+        );
+        if (!row.hidden) count++;
+      }
+      $('[role="status"]', block).textContent = english ? `${count} results` : `${count} 条`;
+    };
+    block.addEventListener('change', filter);
+    filter();
+  }
+  for (const sheet of all('.sortable-prices')) {
+    const tbody = $('tbody', sheet),
+      rows = all('tr', tbody),
+      headers = all('thead th', sheet).slice(1);
+    let active = headers[0];
+    active.setAttribute('aria-sort', 'ascending');
+    for (const th of headers) {
+      const button = el('button', th.textContent);
+      button.type = 'button';
+      button.title = english ? 'Sort by price' : '按价格排序';
+      th.replaceChildren(button);
+      button.onclick = () => {
+        const desc = th.getAttribute('aria-sort') === 'ascending';
+        active.removeAttribute('aria-sort');
+        active = th;
+        th.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
+        const price = (row) => row.cells[th.cellIndex].dataset.price;
+        const sorted = rows.slice().sort((a, b) => comparePrice(price(a), price(b), desc));
+        tbody.append(...sorted);
+        sheet.scrollTop = 0;
+      };
+    }
+  }
+  for (const form of all('[data-upgrade]')) {
+    const from = $('[name=from]', form),
+      to = $('[name=to]', form),
+      months = $('[name=months]', form);
+    to.selectedIndex = 1;
+    function estimate() {
+      const delta = Number(to.value) - Number(from.value);
+      const cost = '$' + Math.abs(delta * months.valueAsNumber).toFixed(2);
+      $('output', form).textContent = !months.validity.valid
+        ? english
+          ? 'Enter 1 to 120 whole months.'
+          : '请输入 1 至 120 的整数月数。'
+        : english
+          ? `${delta < 0 ? 'Savings' : 'Extra cost'} over ${months.value} months: ${cost}`
+          : `${months.value} 个月共${delta < 0 ? '节省' : '多付'} ${cost}`;
+    }
+    form.onsubmit = (event) => event.preventDefault();
+    form.oninput = form.onchange = estimate;
+    estimate();
   }
   const regionSearch = $('[data-region-search]');
   const normalize = (s) => s.toLowerCase().replace(/[.\s_-]/g, '');
@@ -116,6 +178,14 @@
             ),
           );
       }
+      for (const [path, label, aliases] of [
+        ['/chatgpt/', 'ChatGPT 套餐价格与权益', 'chatgpt plans subscription pricing 订阅 会员'],
+        ['/chatgpt/pro/', 'ChatGPT Pro 三档对比', 'chatgpt pro plans pricing 订阅 套餐'],
+        ['/claude/', 'Claude 套餐价格与权益', 'claude plans subscription pricing 订阅 会员'],
+        ['/claude/code/', 'Claude Code 订阅与限额', 'claude code plans pricing 套餐'],
+        ['/claude/max-20x/', 'Claude Max 20x 更名 Ultra', 'claude max 20x plan'],
+      ])
+        if (match(label + ' ' + aliases)) matches.append(anchor(path, label));
       for (const p of plans) {
         const alias = p.brand === 'gemini' ? p.name.replace('Google AI', 'Gemini') : '';
         if (match([p.brand, p.title, p.type, alias, ...(p.models || [])].join(' ')))

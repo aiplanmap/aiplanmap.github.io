@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { pages, origin } from './layout.mjs';
+import { pages, origin, localizePages } from './layout.mjs';
 import { refresh } from './data.mjs';
 import { globalPages, featured } from './global.mjs';
 import { codingPages, sellerPath } from './coding.mjs';
+import { guides } from './guides.mjs';
 import { tools } from './tools.mjs';
 import { verify } from './check.mjs';
 
@@ -37,7 +38,9 @@ if (fresh) {
 }
 const { offers, coding, codingDate, relayDate, excluded } = data;
 for (const p of offers) {
-  p.path = `/${p.brand}/${p.slug}/`;
+  // Keep the feed id for saved selections. The old Max 20x URL explains the official rename.
+  if (p.id === 'claude-max-20x-monthly') p.name = 'Claude Ultra';
+  p.path = p.id === 'claude-max-20x-monthly' ? '/claude/ultra/' : `/${p.brand}/${p.slug}/`;
   p.title = p.name;
 }
 for (const p of coding) {
@@ -64,6 +67,8 @@ const client = {
 globalPages(data);
 codingPages(data);
 tools(data);
+guides(data);
+localizePages();
 const output = new Map([[catalog, prefix + JSON.stringify(client).replaceAll('<', '\\u003c') + ';\n']]);
 const filename = (url) => url.slice(1) + 'index.html';
 for (const [url, page] of pages) output.set(filename(url), page.html);

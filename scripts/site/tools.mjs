@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { page, e, link, links, out, section, table, brands, money, options } from './layout.mjs';
+import { page, e, link, links, out, section, table, brands, money, options, recharge } from './layout.mjs';
 import { best, subscriptionTable, matrix, featured, countryPath } from './global.mjs';
 import { codingTable, formatQuota } from './coding.mjs';
+import { benefits, sourceFor } from './benefits.mjs';
 
 const pairs = [
   ['chatgpt-plus-vs-claude-pro', 'chatgpt-plus-monthly', 'claude-pro-monthly'],
@@ -21,7 +22,7 @@ function comparisons({ offers, coding, regions, codingDate, globalDate }) {
     const names =
       {
         'chatgpt-plus-vs-pro': 'ChatGPT Plus vs Pro（100 / 200 / 500）',
-        'claude-pro-vs-max': 'Claude Pro vs Max（5x / 20x）',
+        'claude-pro-vs-max': 'Claude Pro vs Max 5x vs Ultra',
       }[key] || list.map((p) => p.title).join(' vs ');
     const path = hub + key + '/';
     const prices = list.map((p) => (domestic ? p.fee : best(p, 'US').price));
@@ -44,6 +45,12 @@ function comparisons({ offers, coding, regions, codingDate, globalDate }) {
           ['渠道', (p) => e(best(p).channel)],
           ['覆盖地区数', (p) => new Set(p.quotes.map((q) => q.code)).size],
         ];
+    const covered = !domestic && list.every((p) => benefits[p.brand]?.[p.id]);
+    if (covered)
+      rows.push(
+        ['使用权益', (p) => e(benefits[p.brand][p.id][0])],
+        ['官网资料', (p) => out(sourceFor(p), p.name)],
+      );
     const comparison =
       table(
         ['对比项', ...list.map((p) => p.title)],
@@ -53,6 +60,11 @@ function comparisons({ offers, coding, regions, codingDate, globalDate }) {
         ),
         'matrix',
       ) + links(list.map((p) => [p.path, p.title + ' 详情']));
+    const reading = {
+      'claude-pro-vs-max': `<p>只需要 Claude Code 时，Pro 已经包含这项功能。经常触及 5 小时或周限额再比较 Max。Ultra 免除 5 小时限制需要账户经过验证，仍受周限额约束。${link('/claude/code/', '查看 Claude Code 额度规则')}</p>`,
+      'chatgpt-plus-vs-pro': `<p>Plus 适合需要高级推理或文件分析的人。只有当现有额度妨碍工作，或确实需要 Pro 模型时，才值得比较更高档位。${link('/chatgpt/pro/', '查看三档 Pro 的 Ultrafast 区别')}</p>`,
+      'chatgpt-plus-vs-claude-pro': `<p>月费相同时，重点看使用场景和账期。ChatGPT Plus 不支持年付；Claude Pro 美国官网年付 $200，比连续订阅 12 个月少 $40。两者都不附送每月 API 额度。${link('/claude/', '查看 Claude 年付规则')}</p>`,
+    };
     const extra = domestic
       ? `<p>各家额度计量方式不同，按每月使用的模型与窗口分别核对。核验时售罄的档位只作价格参考。</p>`
       : section('同一地区的月费', matrix(list, featured, regions));
@@ -62,6 +74,7 @@ function comparisons({ offers, coding, regions, codingDate, globalDate }) {
       names + ' 价格对比',
       desc,
       comparison +
+        (reading[key] || '') +
         extra +
         section(
           '换一组套餐',
@@ -84,7 +97,15 @@ function comparisons({ offers, coding, regions, codingDate, globalDate }) {
     'AI 套餐对比',
     '选择两到三个同类套餐并排查看。全球订阅可按同一地区比较，编程套餐分别列出月费、额度和模型。',
     form +
-      section('常用订阅对比', links(entries.slice(0, 4))) +
+      section(
+        '常用订阅对比',
+        links([
+          ...entries.slice(0, 4),
+          ['/compare/chatgpt-go-vs-plus/', 'ChatGPT Go vs Plus'],
+          ['/compare/chatgpt-free-vs-plus/', 'ChatGPT Free vs Plus'],
+          ['/compare/claude-free-vs-pro/', 'Claude Free vs Pro'],
+        ]),
+      ) +
       section('国内编程套餐对比', links(entries.slice(4))) +
       section(
         '从价格表挑选',
@@ -105,9 +126,10 @@ export function tools(data) {
   const search = `<form role="search" id="search" class="js"><input id="term" type="search" required placeholder="搜索套餐、模型、厂商或地区" aria-label="搜索套餐、模型、厂商或地区"><button class="primary">搜索</button></form><div id="matches" hidden></div>`;
   const headline = `<section class="intro"><div><h1>AI 套餐价格对比</h1><p>查 ${regions.size} 个地区的订阅月费，比较 ${sellers.size} 家国内厂商的编程套餐。</p>${search}<div class="quick">${links(
     [
+      ['/chatgpt/', 'ChatGPT 套餐'],
       [plus.path, 'ChatGPT Plus'],
       ['/gemini/', 'Gemini'],
-      ['/claude/', 'Claude'],
+      ['/claude/', 'Claude 套餐'],
       ['/plan/huawei/', '华为云'],
       ['/plan/zhipu/', '智谱'],
     ],
@@ -127,7 +149,7 @@ export function tools(data) {
     headline +
     section(
       '全球订阅月费',
-      links(Object.entries(brands).map(([k, b]) => [`/${k}/`, b])) +
+      links([...Object.entries(brands).map(([k, b]) => [`/${k}/`, b]), recharge]) +
         subscriptionTable(offers.slice(0, 6), '', true),
       ['/subscriptions/', `查看全部 ${offers.length} 档 →`],
     ) +
@@ -146,7 +168,15 @@ export function tools(data) {
       ]) + codingTable(shortlist, true),
       ['/plan/', `查看全部 ${coding.length} 档 →`],
     ) +
-    section('套餐怎么选？', links(entries), ['/compare/', '自选对比 →']);
+    section(
+      '套餐怎么选？',
+      links([
+        ...entries,
+        ['/chatgpt/pro/', 'ChatGPT Pro 三档怎么选'],
+        ['/claude/code/', '用 Claude Code 选哪一档？'],
+      ]),
+      ['/compare/', '自选对比 →'],
+    );
   page(
     '/',
     '/',

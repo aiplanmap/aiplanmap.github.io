@@ -452,6 +452,32 @@ aside b {
   z-index: 2;
   background: var(--paper);
 }
+.sortable-prices thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+  margin: -10px -5px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+.sortable-prices thead button::after {
+  content: '↕';
+  font-size: 16px;
+}
+.sortable-prices th[aria-sort] button,
+.sortable-prices thead button:hover {
+  color: var(--green);
+}
+.sortable-prices [aria-sort='ascending'] button::after {
+  content: '↑';
+}
+.sortable-prices [aria-sort='descending'] button::after {
+  content: '↓';
+}
 .matrix tr:target th {
   background: var(--mint);
 }
@@ -548,7 +574,47 @@ footer {
   margin-top: 56px;
   padding: 24px 0 36px;
 }
+.language {
+  font-size: 14px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.method + .language {
+  margin-left: 14px;
+}
+html[lang='en'] .language {
+  margin-left: auto;
+}
+.benefits th:first-child {
+  width: 17%;
+}
+.benefits td:nth-child(2) {
+  width: 20%;
+}
+.benefits td:last-child {
+  line-height: 1.75;
+}
+.benefits th[scope='row'] {
+  color: var(--ink);
+  background: white;
+}
+[data-upgrade] output {
+  flex: 1 1 100%;
+}
+[data-upgrade] input {
+  width: 132px;
+}
+@media (min-width: 1051px) {
+  .method + .language {
+    margin-left: calc(14px - clamp(24px, 4vw, 64px));
+  }
+}
 @media (max-width: 1050px) {
+  .top:has(.method + .language) {
+    grid-template-columns: 1fr auto auto;
+  }
   .top {
     height: auto;
     display: grid;
@@ -653,6 +719,43 @@ footer {
   }
   .selected {
     padding-bottom: 29vh;
+  }
+}
+@media (max-width: 580px) {
+  .benefits thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .benefits tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .benefits tr > :is(th, td) {
+    border: none;
+    padding: 4px 0;
+    width: auto !important;
+    font-size: 15px;
+  }
+  .benefits td:nth-child(2) {
+    text-align: right;
+  }
+  .benefits td:last-child {
+    grid-column: 1 / -1;
+    color: var(--muted);
+  }
+  .benefits tbody th {
+    align-self: center;
+  }
+  [data-upgrade] input {
+    width: 100%;
+  }
+  .language {
+    font-size: 13px;
   }
 }
 @media (max-width: 520px) {

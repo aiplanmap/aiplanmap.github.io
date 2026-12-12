@@ -25,6 +25,10 @@ function load(route, local = false) {
 }
 {
   const { $, change } = load('./', true);
+  change('#term', 'ChatGPT plans', 'input');
+  assert.match($('#matches a').href, /planmap\/chatgpt\/index.html/);
+  change('#term', 'Claude Code', 'input');
+  assert.match($('#matches a').href, /claude\/code\/index.html/);
   change('#term', 'Gemini Pro', 'input');
   assert.match($('#matches a').href, /gemini\/ai-pro\/index.html/);
   change('#term', '菲律宾', 'input');
@@ -95,5 +99,53 @@ function load(route, local = false) {
   change('[name=usage]', '1', 'input');
   assert.match($('output').textContent, /API 月支出/);
   assert($('[name=custom]').disabled);
+}
+for (const brand of ['chatgpt', 'claude']) {
+  for (const prefix of ['', '/en']) {
+    const { $, change } = load(`${prefix}/${brand}/`);
+    const sheet = $('.sortable-prices');
+    const headers = sheet.querySelectorAll('thead th');
+    function checkOrder(column, direction) {
+      assert.equal(sheet.querySelectorAll('[aria-sort]').length, 1);
+      assert.equal(headers[column].getAttribute('aria-sort'), direction);
+      const prices = Array.from(sheet.querySelectorAll('tbody tr'), (row) => {
+        const amount = row.cells[column].querySelector('a');
+        return amount ? Number(amount.textContent.slice(1).replaceAll(',', '')) : null;
+      });
+      const sorted = prices.filter((v) => v !== null).sort((a, b) => a - b);
+      if (direction === 'descending') sorted.reverse();
+      assert.deepEqual(prices, sorted.concat(Array(prices.length - sorted.length).fill(null)));
+    }
+    checkOrder(1, 'ascending');
+    headers[1].querySelector('button').click();
+    checkOrder(1, 'descending');
+    for (let i = 2; i < headers.length; i++) {
+      headers[i].querySelector('button').click();
+      checkOrder(i, 'ascending');
+      headers[i].querySelector('button').click();
+      checkOrder(i, 'descending');
+    }
+    change('[data-market]', 'PH');
+    headers[1].querySelector('button').click();
+    assert.equal(sheet.querySelectorAll('[data-code]:not([hidden])').length, 1);
+    assert.equal(sheet.querySelector('[data-code]:not([hidden])').dataset.code, 'PH');
+    change('[data-market]', '');
+    checkOrder(1, 'ascending');
+    assert.equal($('.language').pathname, `${prefix ? '' : '/en'}/${brand}/`);
+    change('[name=from]', '20');
+    change('[name=to]', '100');
+    change('[name=months]', '6', 'input');
+    assert.match($('output').textContent, /\$480\.00/);
+    change('[name=months]', '0', 'input');
+    assert.match($('output').textContent, /120/);
+  }
+}
+{
+  const { $, change } = load('/en/chatgpt/plus/');
+  change('[data-market]', 'US');
+  change('[data-store]', 'App Store');
+  assert.match($('tr[data-code]:not([hidden])').textContent, /\$19\.99/);
+  change('[data-store]', 'Web');
+  assert.match($('tr[data-code]:not([hidden])').textContent, /\$20\.00/);
 }
 console.log('DOM checks passed: local links, search, filters, prices, comparisons and cost calculator.');
