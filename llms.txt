@@ -1,93 +1,168 @@
-# 订阅价图 — AI PLAN PRICE ATLAS
+# AIPlanMap · AI 套餐价格对比
 
-> 中文的官方 AI 订阅价格图。ChatGPT、Claude、Gemini 共 12 个官方套餐在 76 个地区的本地标价与人民币折算，每日重建，完全静态。
+> 12 个全球订阅，76 个地区；18 家国内厂商，71 个编程档位。
 
-## 关键事实
+月费按当地标价折人民币，首月优惠不代表续费价。估算额度与官方额度分开标注。
 
-- 覆盖 12 个官方套餐、76 个地区、888 个套餐-地区组合、1,636 条渠道报价。
-- 价格核验日期 2026-12-07；汇率日期 2026-12-07。
-- ChatGPT Plus 全球最低 ¥102.02/月（菲律宾），美国 ¥133.31/月。
-- Claude Pro 全球最低 ¥118.31/月（巴基斯坦），美国 ¥133.31/月。
-- Gemini AI Plus 全球最低 ¥19.45/月（玻利维亚），美国 ¥33.26/月。
-- 全部套餐里最便宜的月费是 ¥19.45（Gemini Google AI Plus，玻利维亚）。
-- 每个套餐在每个地区取官网直购与应用内购中的较低价，按数据源当日汇率折成人民币。
-- 数据来源：hvoyai 官方订阅价格接口（https://www.hvoyai.com/）。
+## 价格与工具
 
-## 主要页面
-
-- [总览](https://aiplanmap.github.io/) — 12 个套餐、76 个地区的价格对比
-- [ChatGPT 订阅价格](https://aiplanmap.github.io/chatgpt/) — 五个档位的各区域价格
-- [Claude 订阅价格](https://aiplanmap.github.io/claude/) — Pro、Max 5x、Max 20x
-- [Gemini 订阅价格](https://aiplanmap.github.io/gemini/) — AI Plus、AI Pro、AI Ultra 100/200
-- [哪个地区最便宜](https://aiplanmap.github.io/cheapest/) — 地区价格指数排名（美国 = 100）
-- [Coding Plan 对比](https://aiplanmap.github.io/plan/) — 18 家国内编程套餐与 token 套餐的价格对比
-- [数据方法](https://aiplanmap.github.io/method/) — 取价、汇率与已知限制
-
-## 全部套餐
-
-- [ChatGPT ChatGPT Go](https://aiplanmap.github.io/chatgpt/go/) — 全球最低 ¥23.89（埃及）
-- [ChatGPT ChatGPT Plus](https://aiplanmap.github.io/chatgpt/plus/) — 全球最低 ¥102.02（菲律宾）
-- [ChatGPT ChatGPT Pro 100](https://aiplanmap.github.io/chatgpt/pro-100/) — 全球最低 ¥559.15（智利）
-- [ChatGPT ChatGPT Pro 200](https://aiplanmap.github.io/chatgpt/pro-200/) — 全球最低 ¥926.49（菲律宾）
-- [ChatGPT ChatGPT Pro 500](https://aiplanmap.github.io/chatgpt/pro-500/) — 全球最低 ¥2,774.62（智利）
-- [Claude Claude Pro](https://aiplanmap.github.io/claude/pro/) — 全球最低 ¥118.31（巴基斯坦）
-- [Claude Claude Max 5x](https://aiplanmap.github.io/claude/max-5x/) — 全球最低 ¥626.04（新西兰）
-- [Claude Claude Max 20x](https://aiplanmap.github.io/claude/max-20x/) — 全球最低 ¥1,252.11（新西兰）
-- [Gemini Google AI Plus](https://aiplanmap.github.io/gemini/ai-plus/) — 全球最低 ¥19.45（玻利维亚）
-- [Gemini Google AI Pro](https://aiplanmap.github.io/gemini/ai-pro/) — 全球最低 ¥77.81（玻利维亚）
-- [Gemini Google AI Ultra 100](https://aiplanmap.github.io/gemini/ai-ultra-100/) — 全球最低 ¥467.24（印度）
-- [Gemini Google AI Ultra 200](https://aiplanmap.github.io/gemini/ai-ultra/) — 全球最低 ¥778.13（玻利维亚）
-
-## 按国家
-
-- [菲律宾 GPT 价格](https://aiplanmap.github.io/country/ph/) — 菲律宾全部套餐的原币价与人民币折算，价格指数 87（美国 = 100）
-- [土耳其 ChatGPT 价格](https://aiplanmap.github.io/country/tr/) — 土耳其全部套餐的原币价与人民币折算，价格指数 92（美国 = 100）
-- [日区 GPT 价格](https://aiplanmap.github.io/country/jp/) — 日本全部套餐的原币价与人民币折算，价格指数 94（美国 = 100）
-- [玻利维亚 GPT 价格](https://aiplanmap.github.io/country/bo/) — 玻利维亚全部套餐的原币价与人民币折算，价格指数 86（美国 = 100）
-- [新加坡 GPT 价格](https://aiplanmap.github.io/country/sg/) — 新加坡全部套餐的原币价与人民币折算，价格指数 105（美国 = 100）
-- [菲律宾 ChatGPT Plus / Pro 价格](https://aiplanmap.github.io/country/ph/chatgpt/) — 官网与 App Store 逐档报价
-
-## 国内编程套餐
-
-18 家国内厂商、71 个在售编程套餐与 token 套餐，标价人民币。额度标注“估算”的由公布额度换算而来；“首月”价格只在第一个月有效。数据核验日期 2026-12-09。
-
-- [Kimi Coding Plan 价格](https://aiplanmap.github.io/plan/kimi/) — 4 个在售档位
-- [Kimi用量计算器](https://aiplanmap.github.io/plan/kimi/calc/) — 按月用量折算每百万 token 成本
-- [Tencent Token Plan 价格](https://aiplanmap.github.io/plan/tencent/) — 9 个在售档位
-- [腾讯云用量计算器](https://aiplanmap.github.io/plan/tencent/calc/) — 按月用量折算每百万 token 成本
-- [华为云 Token Plan 价格](https://aiplanmap.github.io/plan/huawei/) — 4 个在售档位
-- [华为云用量计算器](https://aiplanmap.github.io/plan/huawei/calc/) — 按月用量折算每百万 token 成本
-- [Volcengine Ark Coding Plan 价格](https://aiplanmap.github.io/plan/volcengine-ark/) — 6 个在售档位
-- [火山方舟用量计算器](https://aiplanmap.github.io/plan/volcengine-ark/calc/) — 按月用量折算每百万 token 成本
-- [Baidu Qianfan Token Plan 价格](https://aiplanmap.github.io/plan/baidu-qianfan/) — 4 个在售档位
-- [百度千帆用量计算器](https://aiplanmap.github.io/plan/baidu-qianfan/calc/) — 按月用量折算每百万 token 成本
-- [智谱 Coding Plan 价格](https://aiplanmap.github.io/plan/zhipu/) — 3 个在售档位
-- [智谱用量计算器](https://aiplanmap.github.io/plan/zhipu/calc/) — 按月用量折算每百万 token 成本
-- [阿里云百炼 Coding Plan 价格](https://aiplanmap.github.io/plan/aliyun-bailian/) — 5 个在售档位
-- [阿里云百炼用量计算器](https://aiplanmap.github.io/plan/aliyun-bailian/calc/) — 按月用量折算每百万 token 成本
-- [MiniMax Token Plan 价格](https://aiplanmap.github.io/plan/minimax/) — 6 个在售档位
-- [MiniMax用量计算器](https://aiplanmap.github.io/plan/minimax/calc/) — 按月用量折算每百万 token 成本
-- [阶跃星辰 Coding Plan 价格](https://aiplanmap.github.io/plan/stepfun/) — 6 个在售档位
-- [阶跃星辰用量计算器](https://aiplanmap.github.io/plan/stepfun/calc/) — 按月用量折算每百万 token 成本
-- [小米 MiMo Token Plan 价格](https://aiplanmap.github.io/plan/xiaomi-mimo/) — 4 个在售档位
-- [小米 MiMo用量计算器](https://aiplanmap.github.io/plan/xiaomi-mimo/calc/) — 按月用量折算每百万 token 成本
-- [移动云 Coding Plan 价格](https://aiplanmap.github.io/plan/mobilecloud/) — 2 个在售档位
-- [移动云用量计算器](https://aiplanmap.github.io/plan/mobilecloud/calc/) — 按月用量折算每百万 token 成本
-- [京东云 Coding Plan 价格](https://aiplanmap.github.io/plan/jdcloud/) — 2 个在售档位
-- [京东云用量计算器](https://aiplanmap.github.io/plan/jdcloud/calc/) — 按月用量折算每百万 token 成本
-- [商汤 Token Plan 价格](https://aiplanmap.github.io/plan/sensetime/) — 1 个在售档位
-- [商汤用量计算器](https://aiplanmap.github.io/plan/sensetime/calc/) — 按月用量折算每百万 token 成本
-- [科大讯飞 Coding Plan 价格](https://aiplanmap.github.io/plan/iflytek/) — 2 个在售档位
-- [科大讯飞用量计算器](https://aiplanmap.github.io/plan/iflytek/calc/) — 按月用量折算每百万 token 成本
-- [优云 Coding Plan 价格](https://aiplanmap.github.io/plan/youyun/) — 6 个在售档位
-- [优云用量计算器](https://aiplanmap.github.io/plan/youyun/calc/) — 按月用量折算每百万 token 成本
-- [联通云 Token Plan 价格](https://aiplanmap.github.io/plan/unicom/) — 3 个在售档位
-- [联通云用量计算器](https://aiplanmap.github.io/plan/unicom/calc/) — 按月用量折算每百万 token 成本
-- [TaoToken Coding Plan 价格](https://aiplanmap.github.io/plan/taotoken/) — 3 个在售档位
-- [TaoToken用量计算器](https://aiplanmap.github.io/plan/taotoken/calc/) — 按月用量折算每百万 token 成本
-- [摩尔线程 Coding Plan 价格](https://aiplanmap.github.io/plan/mthreads/) — 1 个在售档位
-- [摩尔线程用量计算器](https://aiplanmap.github.io/plan/mthreads/calc/) — 按月用量折算每百万 token 成本
-
-## 说明
-
-本页面对应 61 个静态 HTML 页面，站点地图见 https://aiplanmap.github.io/sitemap.xml。价格与地区数量每日随数据更新。
+- [AI 套餐价格对比：ChatGPT、Gemini、Claude 与国内编程套餐](https://aiplanmap.github.io/)
+- [编程套餐与 API 成本计算器](https://aiplanmap.github.io/calculator/)
+- [ChatGPT 订阅价格与购买渠道](https://aiplanmap.github.io/chatgpt/)
+- [ChatGPT 哪个地区最便宜？](https://aiplanmap.github.io/chatgpt/cheapest/)
+- [ChatGPT 套餐对比：各档月费与升级差价](https://aiplanmap.github.io/chatgpt/compare/)
+- [ChatGPT Go 全球价格对比：75 个地区](https://aiplanmap.github.io/chatgpt/go/)
+- [ChatGPT Plus 全球价格对比：75 个地区](https://aiplanmap.github.io/chatgpt/plus/)
+- [ChatGPT Pro 100 全球价格对比：75 个地区](https://aiplanmap.github.io/chatgpt/pro-100/)
+- [ChatGPT Pro 200 全球价格对比：75 个地区](https://aiplanmap.github.io/chatgpt/pro-200/)
+- [ChatGPT Pro 500 全球价格对比：75 个地区](https://aiplanmap.github.io/chatgpt/pro-500/)
+- [全球 AI 订阅低价区排行](https://aiplanmap.github.io/cheapest/)
+- [Claude 订阅价格与购买渠道](https://aiplanmap.github.io/claude/)
+- [Claude 哪个地区最便宜？](https://aiplanmap.github.io/claude/cheapest/)
+- [Claude 套餐对比：各档月费与升级差价](https://aiplanmap.github.io/claude/compare/)
+- [Claude Max 20x 全球价格对比：75 个地区](https://aiplanmap.github.io/claude/max-20x/)
+- [Claude Max 5x 全球价格对比：75 个地区](https://aiplanmap.github.io/claude/max-5x/)
+- [Claude Pro 全球价格对比：75 个地区](https://aiplanmap.github.io/claude/pro/)
+- [AI 套餐对比](https://aiplanmap.github.io/compare/)
+- [阿里云百炼 Lite vs 华为云 Lite 价格对比](https://aiplanmap.github.io/compare/aliyun-vs-huawei/)
+- [ChatGPT Plus vs Claude Pro 价格对比](https://aiplanmap.github.io/compare/chatgpt-plus-vs-claude-pro/)
+- [ChatGPT Plus vs Google AI Pro 价格对比](https://aiplanmap.github.io/compare/chatgpt-plus-vs-gemini-pro/)
+- [ChatGPT Plus vs Pro（100 / 200 / 500） 价格对比](https://aiplanmap.github.io/compare/chatgpt-plus-vs-pro/)
+- [Claude Pro vs Max（5x / 20x） 价格对比](https://aiplanmap.github.io/compare/claude-pro-vs-max/)
+- [Kimi Andante vs MiniMax Go 价格对比](https://aiplanmap.github.io/compare/kimi-vs-minimax/)
+- [智谱 Lite vs Kimi Moderato 价格对比](https://aiplanmap.github.io/compare/zhipu-vs-kimi/)
+- [玻利维亚 AI 订阅价格](https://aiplanmap.github.io/country/bo/)
+- [埃及 AI 订阅价格](https://aiplanmap.github.io/country/eg/)
+- [印度 AI 订阅价格](https://aiplanmap.github.io/country/in/)
+- [日本 AI 订阅价格](https://aiplanmap.github.io/country/jp/)
+- [墨西哥 AI 订阅价格](https://aiplanmap.github.io/country/mx/)
+- [新西兰 AI 订阅价格](https://aiplanmap.github.io/country/nz/)
+- [秘鲁 AI 订阅价格](https://aiplanmap.github.io/country/pe/)
+- [菲律宾 AI 订阅价格](https://aiplanmap.github.io/country/ph/)
+- [菲律宾 ChatGPT 订阅价格](https://aiplanmap.github.io/country/ph/chatgpt/)
+- [菲律宾 Claude 订阅价格](https://aiplanmap.github.io/country/ph/claude/)
+- [菲律宾 Gemini 订阅价格](https://aiplanmap.github.io/country/ph/gemini/)
+- [巴基斯坦 AI 订阅价格](https://aiplanmap.github.io/country/pk/)
+- [新加坡 AI 订阅价格](https://aiplanmap.github.io/country/sg/)
+- [土耳其 AI 订阅价格](https://aiplanmap.github.io/country/tr/)
+- [美国 AI 订阅价格](https://aiplanmap.github.io/country/us/)
+- [Gemini 订阅价格与购买渠道](https://aiplanmap.github.io/gemini/)
+- [Google AI Plus 全球价格对比：70 个地区](https://aiplanmap.github.io/gemini/ai-plus/)
+- [Google AI Pro 全球价格对比：74 个地区](https://aiplanmap.github.io/gemini/ai-pro/)
+- [Google AI Ultra 100 全球价格对比：70 个地区](https://aiplanmap.github.io/gemini/ai-ultra-100/)
+- [Google AI Ultra 200 全球价格对比：74 个地区](https://aiplanmap.github.io/gemini/ai-ultra/)
+- [Gemini 哪个地区最便宜？](https://aiplanmap.github.io/gemini/cheapest/)
+- [Gemini 套餐对比：各档月费与升级差价](https://aiplanmap.github.io/gemini/compare/)
+- [数据来源与价格说明](https://aiplanmap.github.io/method/)
+- [国内 AI 编程套餐价格对比](https://aiplanmap.github.io/plan/)
+- [阿里云百炼 Token Plan、Coding Plan 价格与额度](https://aiplanmap.github.io/plan/aliyun-bailian/)
+- [阿里云百炼 编程套餐用量计算器](https://aiplanmap.github.io/plan/aliyun-bailian/calc/)
+- [阿里云百炼 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/aliyun-bailian/coding-plan-pro/)
+- [阿里云百炼 Token Plan Essential 价格与使用限制](https://aiplanmap.github.io/plan/aliyun-bailian/token-plan-essential/)
+- [阿里云百炼 Token Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/aliyun-bailian/token-plan-lite/)
+- [阿里云百炼 Token Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/aliyun-bailian/token-plan-pro/)
+- [阿里云百炼 Token Plan Standard 价格与使用限制](https://aiplanmap.github.io/plan/aliyun-bailian/token-plan-standard/)
+- [百度千帆 Token Plan 价格与额度](https://aiplanmap.github.io/plan/baidu-qianfan/)
+- [百度千帆 编程套餐用量计算器](https://aiplanmap.github.io/plan/baidu-qianfan/calc/)
+- [百度千帆 Token Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/baidu-qianfan/token-plan-lite/)
+- [百度千帆 Token Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/baidu-qianfan/token-plan-max/)
+- [百度千帆 Token Plan Mini 价格与使用限制](https://aiplanmap.github.io/plan/baidu-qianfan/token-plan-mini/)
+- [百度千帆 Token Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/baidu-qianfan/token-plan-pro/)
+- [Coding Plan 国内套餐价格对比](https://aiplanmap.github.io/plan/coding-plan/)
+- [华为云 Token Plan 价格与额度](https://aiplanmap.github.io/plan/huawei/)
+- [华为云 编程套餐用量计算器](https://aiplanmap.github.io/plan/huawei/calc/)
+- [华为云 Token Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/huawei/token-plan-lite/)
+- [华为云 Token Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/huawei/token-plan-max/)
+- [华为云 Token Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/huawei/token-plan-pro/)
+- [华为云 Token Plan Standard 价格与使用限制](https://aiplanmap.github.io/plan/huawei/token-plan-standard/)
+- [科大讯飞 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/iflytek/)
+- [科大讯飞 编程套餐用量计算器](https://aiplanmap.github.io/plan/iflytek/calc/)
+- [科大讯飞 Coding Plan Efficient 价格与使用限制](https://aiplanmap.github.io/plan/iflytek/coding-plan-efficient/)
+- [科大讯飞 Coding Plan Fast-track 价格与使用限制](https://aiplanmap.github.io/plan/iflytek/coding-plan-fast-track/)
+- [京东云 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/jdcloud/)
+- [京东云 编程套餐用量计算器](https://aiplanmap.github.io/plan/jdcloud/calc/)
+- [京东云 Coding Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/jdcloud/coding-plan-lite/)
+- [京东云 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/jdcloud/coding-plan-pro/)
+- [Kimi Coding Plan 价格与额度](https://aiplanmap.github.io/plan/kimi/)
+- [Kimi 编程套餐用量计算器](https://aiplanmap.github.io/plan/kimi/calc/)
+- [Kimi Coding Plan Allegretto 价格与使用限制](https://aiplanmap.github.io/plan/kimi/coding-plan-allegretto/)
+- [Kimi Coding Plan Allegro 价格与使用限制](https://aiplanmap.github.io/plan/kimi/coding-plan-allegro/)
+- [Kimi Coding Plan Andante 价格与使用限制](https://aiplanmap.github.io/plan/kimi/coding-plan-andante/)
+- [Kimi Coding Plan Moderato 价格与使用限制](https://aiplanmap.github.io/plan/kimi/coding-plan-moderato/)
+- [MiniMax M Plan、Token Plan 价格与额度](https://aiplanmap.github.io/plan/minimax/)
+- [MiniMax 编程套餐用量计算器](https://aiplanmap.github.io/plan/minimax/calc/)
+- [MiniMax M Plan Build 价格与使用限制](https://aiplanmap.github.io/plan/minimax/m-plan-build/)
+- [MiniMax M Plan Explore 价格与使用限制](https://aiplanmap.github.io/plan/minimax/m-plan-explore/)
+- [MiniMax M Plan Go 价格与使用限制](https://aiplanmap.github.io/plan/minimax/m-plan-go/)
+- [MiniMax Token Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/minimax/token-plan-max/)
+- [MiniMax Token Plan Plus 价格与使用限制](https://aiplanmap.github.io/plan/minimax/token-plan-plus/)
+- [MiniMax Token Plan Ultra 价格与使用限制](https://aiplanmap.github.io/plan/minimax/token-plan-ultra/)
+- [移动云 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/mobilecloud/)
+- [移动云 编程套餐用量计算器](https://aiplanmap.github.io/plan/mobilecloud/calc/)
+- [移动云 Coding Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/mobilecloud/coding-plan-lite/)
+- [移动云 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/mobilecloud/coding-plan-pro/)
+- [摩尔线程 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/mthreads/)
+- [摩尔线程 编程套餐用量计算器](https://aiplanmap.github.io/plan/mthreads/calc/)
+- [摩尔线程 Coding Plan Free Trial 价格与使用限制](https://aiplanmap.github.io/plan/mthreads/coding-plan-free-trial/)
+- [商汤 Token Plan 价格与额度](https://aiplanmap.github.io/plan/sensetime/)
+- [商汤 编程套餐用量计算器](https://aiplanmap.github.io/plan/sensetime/calc/)
+- [商汤 Token Plan Free Beta 价格与使用限制](https://aiplanmap.github.io/plan/sensetime/token-plan-free-beta/)
+- [阶跃星辰 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/stepfun/)
+- [阶跃星辰 编程套餐用量计算器](https://aiplanmap.github.io/plan/stepfun/calc/)
+- [阶跃星辰 Coding Plan Large Top-up 价格与使用限制](https://aiplanmap.github.io/plan/stepfun/coding-plan-extra-bundle-large/)
+- [阶跃星辰 Coding Plan Small Top-up 价格与使用限制](https://aiplanmap.github.io/plan/stepfun/coding-plan-extra-bundle-small/)
+- [阶跃星辰 Coding Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/stepfun/coding-plan-flash-max/)
+- [阶跃星辰 Coding Plan Mini 价格与使用限制](https://aiplanmap.github.io/plan/stepfun/coding-plan-flash-mini/)
+- [阶跃星辰 Coding Plan Plus 价格与使用限制](https://aiplanmap.github.io/plan/stepfun/coding-plan-flash-plus/)
+- [阶跃星辰 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/stepfun/coding-plan-flash-pro/)
+- [TaoToken Coding Plan 价格与额度](https://aiplanmap.github.io/plan/taotoken/)
+- [TaoToken 编程套餐用量计算器](https://aiplanmap.github.io/plan/taotoken/calc/)
+- [TaoToken Coding Plan Top-up Pack 价格与使用限制](https://aiplanmap.github.io/plan/taotoken/coding-plan-extra-bundle/)
+- [TaoToken Coding Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/taotoken/coding-plan-lite/)
+- [TaoToken Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/taotoken/coding-plan-pro/)
+- [腾讯云 Hy Token Plan、Token Plan、Coding Plan 价格与额度](https://aiplanmap.github.io/plan/tencent/)
+- [腾讯云 编程套餐用量计算器](https://aiplanmap.github.io/plan/tencent/calc/)
+- [腾讯云 Coding Plan Pro (Legacy Coding Plan) 价格与使用限制](https://aiplanmap.github.io/plan/tencent/coding-plan-pro-coding-plan/)
+- [腾讯云 Hy Token Plan Lite (Hy Token Plan) 价格与使用限制](https://aiplanmap.github.io/plan/tencent/hy-token-plan-lite/)
+- [腾讯云 Hy Token Plan Max (Hy Token Plan) 价格与使用限制](https://aiplanmap.github.io/plan/tencent/hy-token-plan-max/)
+- [腾讯云 Hy Token Plan Pro (Hy Token Plan) 价格与使用限制](https://aiplanmap.github.io/plan/tencent/hy-token-plan-pro/)
+- [腾讯云 Hy Token Plan Standard (Hy Token Plan) 价格与使用限制](https://aiplanmap.github.io/plan/tencent/hy-token-plan-standard/)
+- [腾讯云 Token Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/tencent/token-plan-lite-token-plan/)
+- [腾讯云 Token Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/tencent/token-plan-max/)
+- [腾讯云 Token Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/tencent/token-plan-pro-token-plan/)
+- [腾讯云 Token Plan Standard 价格与使用限制](https://aiplanmap.github.io/plan/tencent/token-plan-standard/)
+- [Token Plan 国内套餐价格对比](https://aiplanmap.github.io/plan/token-plan/)
+- [联通云 Token Plan 价格与额度](https://aiplanmap.github.io/plan/unicom/)
+- [联通云 编程套餐用量计算器](https://aiplanmap.github.io/plan/unicom/calc/)
+- [联通云 Token Plan Personal Lite 价格与使用限制](https://aiplanmap.github.io/plan/unicom/token-plan-personal-lite/)
+- [联通云 Token Plan Personal Max 价格与使用限制](https://aiplanmap.github.io/plan/unicom/token-plan-personal-max/)
+- [联通云 Token Plan Personal Pro 价格与使用限制](https://aiplanmap.github.io/plan/unicom/token-plan-personal-pro/)
+- [火山方舟 Coding Plan、Token Plan 价格与额度](https://aiplanmap.github.io/plan/volcengine-ark/)
+- [火山方舟 编程套餐用量计算器](https://aiplanmap.github.io/plan/volcengine-ark/calc/)
+- [火山方舟 Coding Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/volcengine-ark/coding-plan-lite/)
+- [火山方舟 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/volcengine-ark/coding-plan-pro/)
+- [火山方舟 Token Plan Large 价格与使用限制](https://aiplanmap.github.io/plan/volcengine-ark/token-plan-large/)
+- [火山方舟 Token Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/volcengine-ark/token-plan-max/)
+- [火山方舟 Token Plan Medium 价格与使用限制](https://aiplanmap.github.io/plan/volcengine-ark/token-plan-medium/)
+- [火山方舟 Token Plan Small 价格与使用限制](https://aiplanmap.github.io/plan/volcengine-ark/token-plan-small/)
+- [小米 MiMo Token Plan 价格与额度](https://aiplanmap.github.io/plan/xiaomi-mimo/)
+- [小米 MiMo 编程套餐用量计算器](https://aiplanmap.github.io/plan/xiaomi-mimo/calc/)
+- [小米 MiMo Token Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/xiaomi-mimo/token-plan-lite/)
+- [小米 MiMo Token Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/xiaomi-mimo/token-plan-max/)
+- [小米 MiMo Token Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/xiaomi-mimo/token-plan-pro/)
+- [小米 MiMo Token Plan Standard 价格与使用限制](https://aiplanmap.github.io/plan/xiaomi-mimo/token-plan-standard/)
+- [优云 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/youyun/)
+- [优云 编程套餐用量计算器](https://aiplanmap.github.io/plan/youyun/calc/)
+- [优云 Coding Plan Basic 价格与使用限制](https://aiplanmap.github.io/plan/youyun/coding-plan-basic/)
+- [优云 Coding Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/youyun/coding-plan-lite/)
+- [优云 Coding Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/youyun/coding-plan-max/)
+- [优云 Coding Plan Mini 价格与使用限制](https://aiplanmap.github.io/plan/youyun/coding-plan-mini/)
+- [优云 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/youyun/coding-plan-pro/)
+- [优云 Coding Plan Ultra 价格与使用限制](https://aiplanmap.github.io/plan/youyun/coding-plan-ultra/)
+- [智谱 Coding Plan 价格与额度](https://aiplanmap.github.io/plan/zhipu/)
+- [智谱 编程套餐用量计算器](https://aiplanmap.github.io/plan/zhipu/calc/)
+- [智谱 Coding Plan Lite 价格与使用限制](https://aiplanmap.github.io/plan/zhipu/coding-plan-lite/)
+- [智谱 Coding Plan Max 价格与使用限制](https://aiplanmap.github.io/plan/zhipu/coding-plan-max/)
+- [智谱 Coding Plan Pro 价格与使用限制](https://aiplanmap.github.io/plan/zhipu/coding-plan-pro/)
+- [全球 76 个地区的 AI 订阅月费](https://aiplanmap.github.io/regions/)
+- [ChatGPT、Gemini、Claude 全球订阅价格对比](https://aiplanmap.github.io/subscriptions/)

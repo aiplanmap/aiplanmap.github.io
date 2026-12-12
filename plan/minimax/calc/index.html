@@ -1,168 +1,42 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MiniMax编程套餐计算器：按月用量算每百万 token 成本</title>
-<meta name="description" content="选一个MiniMax的在售档位，填入每月 token 用量，算出套餐的每百万 token 成本，并和中转站按量报价的中位数对比。假设固定并逐条标注，不随用量变化。数据核验日期 2026-12-09。">
-<meta name="keywords" content="MiniMax 编程套餐 计算器,MiniMax 每百万 token">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniMax 编程套餐用量计算器 | AIPlanMap</title>
+<meta name="description" content="MiniMax 各档月费与每百万 Token 成本。3 个档位可按固定月额度折算。">
 <link rel="canonical" href="https://aiplanmap.github.io/plan/minimax/calc/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="googlebot" content="index,follow,max-image-preview:large">
-<meta name="bingbot" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#14201c">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="订阅价图">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="MiniMax编程套餐计算器：按月用量算每百万 token 成本">
-<meta property="og:description" content="选一个MiniMax的在售档位，填入每月 token 用量，算出套餐的每百万 token 成本，并和中转站按量报价的中位数对比。假设固定并逐条标注，不随用量变化。数据核验日期 2026-12-09。">
-<meta property="og:url" content="https://aiplanmap.github.io/plan/minimax/calc/">
-<meta property="og:image" content="https://aiplanmap.github.io/og-image.svg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MiniMax编程套餐计算器：按月用量算每百万 token 成本">
-<meta name="twitter:description" content="选一个MiniMax的在售档位，填入每月 token 用量，算出套餐的每百万 token 成本，并和中转站按量报价的中位数对比。假设固定并逐条标注，不随用量变化。数据核验日期 2026-12-09。">
-<meta name="twitter:image" content="https://aiplanmap.github.io/og-image.svg">
-<link rel="alternate" hreflang="zh-CN" href="https://aiplanmap.github.io/plan/minimax/calc/">
-<link rel="alternate" hreflang="x-default" href="https://aiplanmap.github.io/plan/minimax/calc/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"MiniMax编程套餐计算器：按月用量算每百万 token 成本","url":"https://aiplanmap.github.io/plan/minimax/calc/","inLanguage":"zh-CN","dateModified":"2026-12-09","isPartOf":{"@type":"WebSite","name":"订阅价图","url":"https://aiplanmap.github.io/"},"description":"选一个MiniMax的在售档位，填入每月 token 用量，算出套餐的每百万 token 成本，并和中转站按量报价的中位数对比。假设固定并逐条标注，不随用量变化。数据核验日期 2026-12-09。"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"总览","item":"https://aiplanmap.github.io/"},{"@type":"ListItem","position":2,"name":"Coding Plan 对比","item":"https://aiplanmap.github.io/plan/"},{"@type":"ListItem","position":3,"name":"MiniMax","item":"https://aiplanmap.github.io/plan/minimax/"},{"@type":"ListItem","position":4,"name":"用量计算器","item":"https://aiplanmap.github.io/plan/minimax/calc/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"这个计算器的假设是什么？","acceptedAnswer":{"@type":"Answer","text":"三个固定假设：用量按每月 token 计，输入与输出各占一半；中转站价格取报价榜里该模型全部报价的中位数，测量窗口 2026-12-02 至 2026-12-09；套餐成本按月度价除以每月 token 额度。三个都写在这一页上，不随你填的用量改变。"}},{"@type":"Question","name":"为什么有的档位算不出每百万 token？","acceptedAnswer":{"@type":"Answer","text":"没有公布 token 额度，或没有公布月度价的档位，不计算这一行。缺数据就空着，不用估算值补。"}},{"@type":"Question","name":"中转站报价和套餐价能直接比吗？","acceptedAnswer":{"@type":"Answer","text":"不能直接比。套餐是固定月费加额度上限，中转是按量计费没有上限。这里只在同一用量上对比两者的钱，不比较功能、速度或稳定性。"}}]}</script>
+<link rel="alternate" hreflang="zh-CN" href="https://aiplanmap.github.io/plan/minimax/calc/"><link rel="alternate" hreflang="x-default" href="https://aiplanmap.github.io/plan/minimax/calc/">
+<meta property="og:title" content="MiniMax 编程套餐用量计算器"><meta property="og:description" content="MiniMax 各档月费与每百万 Token 成本。3 个档位可按固定月额度折算。"><meta property="og:type" content="website"><meta property="og:url" content="https://aiplanmap.github.io/plan/minimax/calc/"><meta property="og:image" content="https://aiplanmap.github.io/og-image.svg">
+<link rel="icon" href="../../../favicon.svg"><link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"MiniMax 编程套餐用量计算器","url":"https://aiplanmap.github.io/plan/minimax/calc/","description":"MiniMax 各档月费与每百万 Token 成本。3 个档位可按固定月额度折算。","dateModified":"2026-12-12","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"AIPlanMap","url":"https://aiplanmap.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://aiplanmap.github.io/"},{"@type":"ListItem","position":2,"name":"计算器","item":"https://aiplanmap.github.io/calculator/"},{"@type":"ListItem","position":3,"name":"MiniMax 编程套餐用量计算器","item":"https://aiplanmap.github.io/plan/minimax/calc/"}]}]}</script>
+
 <script data-analytics="baidu-tongji">
 var _hmt = _hmt || [];
 (function() {
+  if(location.hostname!=='aiplanmap.github.io') return;
   var hm = document.createElement("script");
   hm.src = "https://hm.baidu.com/hm.js?eb76271c887971c9180773581cfcdc00";
   var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();
 </script>
-</head>
-<body>
+<script defer src="../../../assets/catalog.js"></script><script defer src="../../../assets/site.js"></script>
+</head><body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true">¥</span>
-      <span class="brand-text"><strong>订阅价图</strong><small>AI PLAN PRICE ATLAS</small></span>
-    </a>
-    <nav class="nav" aria-label="主导航"><a href="/">总览</a><a href="/chatgpt/">ChatGPT</a><a href="/claude/">Claude</a><a href="/gemini/">Gemini</a><a href="/cheapest/">最低地区</a><a href="/plan/" aria-current="page">编程套餐</a><a href="/method/">方法</a></nav>
-  </div>
-</header>
-<nav class="crumbs" aria-label="面包屑"><div class="wrap"><ol><li><a href="/">总览</a></li><li><a href="/plan/">Coding Plan 对比</a></li><li><a href="/plan/minimax/">MiniMax</a></li><li aria-current="page">用量计算器</li></ol></div></nav>
-<main id="main">
-<div class="wrap">
-<header class="page-head">
-  <p class="eyebrow">CALC · MINIMAX · 2026-12-09</p>
-  <h1>MiniMax编程套餐：按用量算每百万 token</h1>
-  <div class="answer-first"><p class="lede">MiniMax共 6 个在售档位，没有一个同时具备月度价、月度 token 额度与可对照的中转报价，所以这一页只列出已知的数字，不给出对比结论。数据核验日期 2026-12-09。</p>
-  <div class="meta-line"><span>档位 <b>6</b></span><span>可对比 <b>0</b></span><span>数据核验 <b>2026-12-09</b></span></div></div>
-</header>
-
-<div class="cta funnel">
-  <p><b>价格与额度以 hvoyai 的MiniMax编程套餐页为准</b>，本页只做静态折算。</p>
-  <a href="https://www.hvoyai.com/coding-plans/minimax/">看 MiniMax 在 hvoyai 的编程套餐页 →</a>
-</div>
-
-<section class="section" style="padding-top:8px">
-  <div class="section-head"><span class="num">01</span><h2>固定假设</h2></div>
-  <div class="prose">
-    <ul>
-      <li>用量以每月 token 计，输入与输出各占一半。这个比例是假设，不是测量。</li>
-      <li>中转站价格取 hvoyai 模型报价榜中该模型全部报价的中位数（人民币 / 百万 token），测量窗口 2026-12-02 至 2026-12-09。没有报价的模型不参与对比。</li>
-      <li>套餐的每百万 token 成本 = 月度价 ÷ 每月 token 额度 × 1,000,000。只用月度价，不用首月价。额度标注为估算的，结果也标注“估算”。</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><span class="num">02</span><h2>各档位的折算</h2></div>
-  <div class="prose"><h3>Plus <span class="tag">限量</span></h3>
-<ul><li>月度价：¥49/月</li>
-<li>600M token 每月（估算）</li>
-<li>按月度价与每月额度折合每百万 token ¥0.0817（估算）</li>
-<li>覆盖的模型在中转站报价榜上没有可对照的报价，不给出套餐与中转的对比</li></ul>
-<h3>Max <span class="tag">限量</span></h3>
-<ul><li>月度价：¥119/月</li>
-<li>1,800M token 每月（估算）</li>
-<li>按月度价与每月额度折合每百万 token ¥0.0661（估算）</li>
-<li>覆盖的模型在中转站报价榜上没有可对照的报价，不给出套餐与中转的对比</li></ul>
-<h3>Ultra <span class="tag">限量</span></h3>
-<ul><li>月度价：¥469/月</li>
-<li>7,100M token 每月（估算）</li>
-<li>按月度价与每月额度折合每百万 token ¥0.0661（估算）</li>
-<li>覆盖的模型在中转站报价榜上没有可对照的报价，不给出套餐与中转的对比</li></ul>
-<h3>Go <span class="tag">在售</span></h3>
-<ul><li>月度价：¥49/月</li>
-<li>没有公布 token 额度，无法折算每百万 token 成本</li>
-<li>覆盖的模型在中转站报价榜上没有可对照的报价，不给出套餐与中转的对比</li></ul>
-<h3>Explore <span class="tag">在售</span></h3>
-<ul><li>月度价：¥119/月</li>
-<li>没有公布 token 额度，无法折算每百万 token 成本</li>
-<li>覆盖模型里有 1 个能在中转站报价榜上对上：MiniMax H3 中位 ¥75.00/百万 token（6 家报价）。这些中位数的中位数是 ¥75.00/百万 token</li></ul>
-<h3>Build <span class="tag">在售</span></h3>
-<ul><li>月度价：¥469/月</li>
-<li>没有公布 token 额度，无法折算每百万 token 成本</li>
-<li>覆盖模型里有 1 个能在中转站报价榜上对上：MiniMax H3 中位 ¥75.00/百万 token（6 家报价）。这些中位数的中位数是 ¥75.00/百万 token</li></ul></div>
-</section>
-
-<section class="section">
-  <div class="section-head"><span class="num">03</span><h2>怎么用你自己的用量</h2></div>
-  <div class="prose">
-    <p>上面的折算用的是档位自带的额度。换成你自己的月用量只需要一步：月用量（百万 token）× 中转站中位数 = 按量计费的月成本，再和套餐月费比。用量减半，按量成本也减半；套餐月费不变。</p>
-    <p>返回<a href="/plan/minimax/">MiniMax Token Plan 价格</a>看每个档位的完整额度与覆盖模型，或看<a href="/plan/">全部 18 家的对比</a>。</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><span class="num">04</span><h2>常见问题</h2></div>
-  <div class="faq"><details><summary>这个计算器的假设是什么？</summary><div class="a"><p>三个固定假设：用量按每月 token 计，输入与输出各占一半；中转站价格取报价榜里该模型全部报价的中位数，测量窗口 2026-12-02 至 2026-12-09；套餐成本按月度价除以每月 token 额度。三个都写在这一页上，不随你填的用量改变。</p></div></details>
-<details><summary>为什么有的档位算不出每百万 token？</summary><div class="a"><p>没有公布 token 额度，或没有公布月度价的档位，不计算这一行。缺数据就空着，不用估算值补。</p></div></details>
-<details><summary>中转站报价和套餐价能直接比吗？</summary><div class="a"><p>不能直接比。套餐是固定月费加额度上限，中转是按量计费没有上限。这里只在同一用量上对比两者的钱，不比较功能、速度或稳定性。</p></div></details></div>
-</section>
-</div>
-</main>
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-inner">
-      <div>
-        <h2>关于</h2>
-        <p>订阅价图把 ChatGPT、Claude、Gemini 的官方订阅标价按地区摊开，统一折成人民币。不卖订阅、不做代购，只公开价格与方法。</p>
-        <p>价格数据来自 hvoyai 官方订阅价格接口；与 OpenAI、Anthropic、Google 无隶属关系。</p>
-      </div>
-      <div>
-        <h2>目录</h2>
-        <ul>
-          <li><a href="/chatgpt/">ChatGPT 订阅价格</a></li>
-          <li><a href="/claude/">Claude 订阅价格</a></li>
-          <li><a href="/gemini/">Gemini 订阅价格</a></li>
-          <li><a href="/cheapest/">最便宜的地区</a></li>
-          <li><a href="/plan/">国内编程套餐对比</a></li>
-          <li><a href="/method/">数据方法</a></li>
-          <li><a href="/country/ph/">菲律宾 GPT 价格</a></li>
-          <li><a href="/country/tr/">土耳其 ChatGPT 价格</a></li>
-          <li><a href="/country/jp/">日区 GPT 价格</a></li>
-          <li><a href="/country/bo/">玻利维亚 GPT 价格</a></li>
-          <li><a href="/country/sg/">新加坡 GPT 价格</a></li>
-          <li><a href="/country/ph/chatgpt/">菲律宾 ChatGPT Plus / Pro 价格</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>数据</h2>
-        <ul>
-          <li>价格验证：2026-12-09</li>
-          <li>汇率日期：2026-12-07</li>
-          <li>覆盖：12 个套餐 / 76 个地区</li>
-          <li><a href="https://www.hvoyai.com/">hvoyai · 官方订阅实时比价</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>订阅价图 · AI PLAN PRICE ATLAS</span>
-      <span>每日重建；页面在构建时生成，不在浏览器里请求数据。</span>
-    </div>
-  </div>
-</footer>
-</body>
-</html>
+<header><div class="wrap top"><a class="brand" href="../../../"><img src="../../../favicon.svg" alt="" width="34" height="34">AIPlanMap</a>
+<nav aria-label="主导航"><a href="../../../">首页</a><a href="../../../subscriptions/">全球订阅</a><a href="../../../regions/">地区查价</a><a href="../../">编程套餐</a><a href="../../../compare/">套餐对比</a><a href="../../../cheapest/">低价排行</a><a href="../../../calculator/" aria-current="true">计算器</a></nav>
+<a href="../../../method/" class="method">数据说明</a></div></header>
+<main id="main" class="wrap"><div aria-label="面包屑" class="crumbs"><a href="../../../">首页</a> / <a href="../../../calculator/">计算器</a> / MiniMax 编程套餐用量计算器</div><div class="heading"><h1>MiniMax 编程套餐用量计算器</h1><p>MiniMax 各档月费与每百万 Token 成本。3 个档位可按固定月额度折算。</p></div><form class="calculator js" data-calculator>
+    <label>编程套餐<select name="plan"><option value="minimax-m-plan-go">MiniMax Go · M Plan · ¥49.00</option><option value="minimax-token-plan-plus">MiniMax Plus · Token Plan · ¥49.00</option><option value="minimax-m-plan-explore">MiniMax Explore · M Plan · ¥119.00</option><option value="minimax-token-plan-max">MiniMax Max · Token Plan · ¥119.00</option><option value="minimax-m-plan-build">MiniMax Build · M Plan · ¥469.00</option><option value="minimax-token-plan-ultra">MiniMax Ultra · Token Plan · ¥469.00</option></select></label>
+    <label>每月用量（百万 Token）<input type="number" required min="0.001" max="1000000" step="any" name="usage" value="10"></label>
+    <label>API 模型<select name="rate"></select></label>
+    <label>API 每百万 Token 单价（元）<input type="number" min="0" max="10000000" step="any" name="custom" placeholder="可输入自有报价"></label>
+    <output aria-live="polite"></output></form><p>月费 ÷ 实际月用量为每百万 Token 成本。只计算正常月费；未公开月度 Token 上限的档位无法判断用量是否够用。请求数、积分和短期限额不折算成月额度。</p>
+  <p>API 参考价取 2026-12-12 禾维 AI 同模型中转报价的中位数，假设输入、输出各占一半。无匹配报价时可自行填写单价。</p><section><div class="bar"><h2>按月额度折算</h2><a href="../">查看厂商全部套餐 →</a></div><div class="sheet matrix"><table><thead><tr><th scope="col">套餐</th><th scope="col">月费</th><th scope="col">月度 Token 额度</th><th scope="col">用满时每百万 Token</th></tr></thead><tbody><tr><td><a href="../m-plan-go/">MiniMax Go</a><small>M Plan · 在售</small></td><td>¥49.00</td><td>无固定数值</td><td>不折算</td></tr>
+<tr><td><a href="../token-plan-plus/">MiniMax Plus</a><small>Token Plan · 暂停新购</small></td><td>¥49.00</td><td>600M（估算）</td><td>¥0.0817（估算）</td></tr>
+<tr><td><a href="../m-plan-explore/">MiniMax Explore</a><small>M Plan · 在售</small></td><td>¥119.00</td><td>无固定数值</td><td>不折算</td></tr>
+<tr><td><a href="../token-plan-max/">MiniMax Max</a><small>Token Plan · 暂停新购</small></td><td>¥119.00</td><td>1800M（估算）</td><td>¥0.0661（估算）</td></tr>
+<tr><td><a href="../m-plan-build/">MiniMax Build</a><small>M Plan · 在售</small></td><td>¥469.00</td><td>无固定数值</td><td>不折算</td></tr>
+<tr><td><a href="../token-plan-ultra/">MiniMax Ultra</a><small>Token Plan · 暂停新购</small></td><td>¥469.00</td><td>7100M（估算）</td><td>¥0.0661（估算）</td></tr></tbody></table></div></section></main>
+<footer class="wrap"><div><strong>AIPlanMap</strong><small>数据日期 2026-12-12 · 人民币参考价，支付金额与购买资格以厂商为准。</small></div><div class="links"><a href="../../../method/">价格口径</a><a href="../../../compare/">套餐对比</a><a href="../../../calculator/">成本计算器</a></div></footer>
+<div class="tray" hidden><div class="wrap" id="selection"></div></div><div id="message" role="status" hidden></div>
+</body></html>

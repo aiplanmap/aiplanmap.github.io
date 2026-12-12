@@ -1,0 +1,5 @@
+.DS_Store
+/v2/
+/reference/
+/dist/
+/node_modules/

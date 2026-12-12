@@ -1,4 +1,22 @@
-# NOTES — 订阅价图 / aiplanmap.github.io
+# AIPlanMap — 多页面比价站 / aiplanmap.github.io
+
+2026-12-12 起，根目录是 GitHub Pages 正式静态文件，不再把旧版 `dist/` 复制到站点。`v2/` 是本地保留的第一版单页草稿，不参与发布。以下命令在仓库根目录运行，正式构建使用 Node.js 22，无第三方运行时依赖：
+
+```sh
+node scripts/site/build.mjs --check     # 只读校验所有页面与目录数据
+node scripts/site/build.mjs --offline   # 修改模板后用 assets/catalog.js 离线重建
+node scripts/site/build.mjs --refresh   # 从五个公开数据源刷新并重建
+```
+
+`--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`、`coding/coding-plans.json` 和 `relay/model-leaderboards.json`；第二个参数可另指定模型报价目录。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。未安装定时任务。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。
+
+- `scripts/site/data.mjs` 验证当地月度标价与汇率一致，过滤过期和无效报价。编程套餐的标价、核验日、估算额度、首月优惠和暂停新购状态分别处理。
+- `layout.mjs` 负责页面框架，`global.mjs`、`coding.mjs`、`tools.mjs` 负责栏目。保持独立 URL 与相对内链；搜索、筛选、自由对比及计算器由 `assets/site.js` 增强。`assets/site.css` 使用 #096b50 主色、#f6f8fa 底色、苹方/微软雅黑和等宽金额。标识为 `favicon.svg` 及 `assets/` 中的 LobeHub Icons（MIT，见 LICENSE.txt）。
+- 站点验收：`--check` 检查旧站 URL、内链、锚点、报价、估算提示、结构化数据与生成结果；另可用 jsdom 26 运行 `node scripts/site/interactions.test.cjs`。本地 `python3 -m http.server 8080 --bind 127.0.0.1` 后访问 http://127.0.0.1:8080/ 。统计仅在正式域名加载。
+
+---
+
+## 历史记录：以下为旧版构建与设计说明，不再适用
 
 Satellite site #2 for hvoyai.com. Chinese-language **price atlas of official AI
 subscriptions**: ChatGPT, Claude and Gemini plan prices in every region, converted to
