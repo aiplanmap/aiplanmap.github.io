@@ -8,7 +8,9 @@ node scripts/site/build.mjs --offline   # 修改模板后用 assets/catalog.js �
 node scripts/site/build.mjs --refresh   # 从五个公开数据源刷新并重建
 ```
 
-`--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`、`coding/coding-plans.json` 和 `relay/model-leaderboards.json`；第二个参数可另指定模型报价目录。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。未安装定时任务。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。
+`--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`、`coding/coding-plans.json` 和 `relay/model-leaderboards.json`；第二个参数可另指定模型报价目录。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。
+
+正式发布：Settings → Pages → Source 选择 **GitHub Actions**，不要并行从分支发布。`.github/workflows/pages.yml` 在 `main` 推送、手动运行及北京时间每天 09:19、21:19 刷新五份数据。`node scripts/site/check-freshness.mjs` 对照线上目录核对三家报价、汇率、编程套餐和中转报价日期，回退即停止，过期在 Actions 中告警。只部署验证后的 `dist/`，包含站点验证文件和旧地区入口，不回写仓库。发布后核对首页、站点地图和目录摘要。
 
 - `scripts/site/data.mjs` 验证当地月度标价与汇率一致，过滤过期和无效报价。编程套餐的标价、核验日、估算额度、首月优惠和暂停新购状态分别处理。
 - `layout.mjs` 负责页面框架，`global.mjs`、`coding.mjs`、`tools.mjs` 负责栏目。保持独立 URL 与相对内链；搜索、筛选、自由对比及计算器由 `assets/site.js` 增强。`assets/site.css` 使用 #096b50 主色、#f6f8fa 底色、苹方/微软雅黑和等宽金额。标识为 `favicon.svg` 及 `assets/` 中的 LobeHub Icons（MIT，见 LICENSE.txt）。

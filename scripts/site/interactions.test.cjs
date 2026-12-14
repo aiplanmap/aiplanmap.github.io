@@ -6,6 +6,8 @@ const assert = require('node:assert/strict');
 const read = (file) => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
 const catalog = read('assets/catalog.js'),
   app = read('assets/site.js');
+const { plans } = JSON.parse(catalog.slice('window.planMap='.length, -2));
+const plusPH = plans.find((p) => p.id === 'chatgpt-plus-monthly').quotes.filter((q) => q.code === 'PH');
 function load(route, local = false) {
   const url = new URL(route, local ? 'file:///tmp/planmap/' : 'https://aiplanmap.github.io/');
   const file = new URL(route, 'https://aiplanmap.github.io/').pathname + 'index.html';
@@ -58,7 +60,10 @@ function load(route, local = false) {
   assert.equal(visible(), 2);
   change('[data-filter=channel]', '官网');
   assert.equal(visible(), 1);
-  assert.match($('tr[data-price]:not([hidden])').textContent, /114.75/);
+  const official = plusPH.find((q) => q.channel === '官网');
+  const row = $('tr[data-price]:not([hidden])');
+  assert.equal(Number(row.dataset.price), official.price);
+  assert.equal(row.querySelector('.num b').textContent, `¥${official.price.toFixed(2)}`);
 }
 {
   const { $, change, visible } = load('/regions/');
@@ -75,7 +80,8 @@ function load(route, local = false) {
   assert.match(target, /compare\/\?plans=chatgpt-plus-monthly,gemini-ai-pro/);
   const compare = load(target);
   compare.change('[name=country]', 'PH');
-  assert.match(compare.$('#comparison').textContent, /104.15/);
+  const lowest = Math.min(...plusPH.map((q) => q.price));
+  assert(compare.$('#comparison').textContent.includes(`¥${lowest.toFixed(2)}`));
   assert.match(compare.window.location.search, /region=PH/);
   compare.change('[name=kind]', 'coding');
   assert(compare.$('[name=country]').parentElement.hidden);

@@ -1,0 +1,72 @@
+name: AIPlanMap Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '19 1,13 * * *' # 09:19 and 21:19 Asia/Shanghai
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aiplanmap-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'aiplanmap/aiplanmap.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.verify.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Refresh all sources and validate the catalog and generated pages
+        run: |
+          node scripts/site/build.mjs --refresh
+          node scripts/site/build.mjs --check
+          node scripts/site/check-freshness.mjs
+      - name: Package public files and record expected digest
+        id: verify
+        run: |
+          mkdir dist
+          cp -R assets dist/
+          rsync -a --exclude='/scripts/' --exclude='/dist/' --exclude='/v2/' --exclude='/node_modules/' --exclude='/.git*/' --include='*/' --include='index.html' --exclude='*' ./ dist/
+          cp favicon.svg og-image.svg styles.css robots.txt sitemap.xml llms.txt BingSiteAuth.xml ByteDanceVerify.html dist/
+          cd dist
+          echo "digest=$(sha256sum index.html sitemap.xml assets/catalog.js | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: publish
+      - name: Verify public homepage, sitemap and catalog against this build
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          set -eo pipefail
+          for attempt in {1..8}; do
+            if actual=$(for file in index.html sitemap.xml assets/catalog.js; do
+              curl -fsSL --max-time 15 "https://aiplanmap.github.io/${file#index.html}?check=$GITHUB_RUN_ID-$attempt" | sha256sum | sed "s|  -$|  $file|" || exit 1
+            done | sha256sum | cut -d' ' -f1) && [[ "$actual" == "$EXPECTED" ]]; then
+              echo "Verified AIPlanMap $actual"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo '::error::Public AIPlanMap pages do not match the verified build'
+          exit 1
