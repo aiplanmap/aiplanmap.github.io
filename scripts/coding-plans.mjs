@@ -3,7 +3,7 @@
  *
  *   import { loadCodingPlans, loadRelayMedians } from './coding-plans.mjs';
  *
- * coding-plans.json (hvoyai/awesome-ai-api, schemaVersion 1) lists 125 plans
+ * coding-plans.json (Hvoy AI, schemaVersion 1) lists 125 plans
  * from 25 sellers. This module turns it into the figures the Chinese
  * "国内编程套餐" section is allowed to show, and nothing else:
  *

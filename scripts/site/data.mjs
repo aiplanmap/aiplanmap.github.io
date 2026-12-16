@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { downloadSources } from '../exports.mjs';
 
 import assert from 'node:assert/strict';
 import {
@@ -16,14 +17,7 @@ import {
 } from '../coding-plans.mjs';
 
 const base = 'https://www.hvoyai.com/__provider-price/official-ai-plans?version=2&product=';
-const codingSource = 'https://raw.githubusercontent.com/hvoyai/awesome-ai-api/main/coding-plans.json';
 const products = ['chatgpt', 'gemini', 'claude'];
-const sources = Object.fromEntries(products.map((k) => [k, base + k]));
-const feeds = {
-  ...sources,
-  coding: codingSource,
-  relay: 'https://raw.githubusercontent.com/hvoyai/awesome-ai-api/main/model-leaderboards.json',
-};
 const fileName = (k) =>
   k === 'relay'
     ? 'model-leaderboards.json'
@@ -31,20 +25,21 @@ const fileName = (k) =>
       ? 'coding-plans.json'
       : `official-plans-${k}.json`;
 export async function refresh(snapshot, relayDir) {
+  assert(snapshot || !relayDir, '使用本地报价时也需传入本地快照目录');
   if (!snapshot) {
+    const [coding, relay] = await downloadSources(process.env.EXPORT_DATA_API_KEY);
+    const feeds = await Promise.all(products.map(async (product) => {
+      const response = await fetch(base + product, { signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw Error(`${product}: ${response.status}`);
+      return [product, await response.json()];
+    }));
     snapshot = fs.mkdtempSync(path.join(os.tmpdir(), 'planmap-'));
-    console.log('公开源快照保存到', snapshot);
-    await Promise.all(
-      Object.entries(feeds).map(async ([k, url]) => {
-        const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
-        if (!response.ok) throw Error(`${k}: ${response.status}`);
-        const folder = path.join(snapshot, k);
-        fs.mkdirSync(folder);
-        fs.writeFileSync(path.join(folder, fileName(k)), JSON.stringify(await response.json()), {
-          flag: 'wx',
-        });
-      }),
-    );
+    console.log('快照保存到', snapshot);
+    for (const [k, data] of [...feeds, ['coding', coding], ['relay', relay]]) {
+      const folder = path.join(snapshot, k);
+      fs.mkdirSync(folder);
+      fs.writeFileSync(path.join(folder, fileName(k)), JSON.stringify(data), { flag: 'wx' });
+    }
   }
   const channels = { web_direct: '官网', app_store: 'App Store' };
   const taxes = { excluded: '未含税', included: '含税', unknown: '税费未说明' };

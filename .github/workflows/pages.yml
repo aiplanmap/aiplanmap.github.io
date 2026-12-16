@@ -24,9 +24,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Refresh all sources and validate the catalog and generated pages
+      - name: Check authenticated downloads
+        run: node --test scripts/exports.test.mjs
+      - name: Refresh official plans and authenticated exports
+        env:
+          EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY }}
+        run: node scripts/site/build.mjs --refresh
+      - name: Validate the catalog and generated pages
         run: |
-          node scripts/site/build.mjs --refresh
           node scripts/site/build.mjs --check
           node scripts/site/check-freshness.mjs
       - name: Package public files and record expected digest

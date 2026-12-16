@@ -1,11 +1,13 @@
 # AIPlanMap — 多页面比价站 / aiplanmap.github.io
 
+在线同步前，在仓库 Settings → Secrets and variables → Actions 添加 `EXPORT_DATA_API_KEY`（只填密钥，不含 `Bearer ` 前缀）。本地同步使用同名环境变量。只有同步步骤接收密钥；缺少密钥或下载失败即停止，离线构建不需要密钥。 编程套餐与模型报价须为同一批次，三个官方订阅接口不携带密钥。
+
 2026-12-12 起，根目录是 GitHub Pages 正式静态文件，不再把旧版 `dist/` 复制到站点。`v2/` 是本地保留的第一版单页草稿，不参与发布。以下命令在仓库根目录运行，正式构建使用 Node.js 22，无第三方运行时依赖：
 
 ```sh
 node scripts/site/build.mjs --check     # 只读校验所有页面与目录数据
 node scripts/site/build.mjs --offline   # 修改模板后用 assets/catalog.js 离线重建
-node scripts/site/build.mjs --refresh   # 从五个公开数据源刷新并重建
+node scripts/site/build.mjs --refresh   # 从三个公开接口和两个鉴权接口刷新并重建
 ```
 
 `--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`、`coding/coding-plans.json` 和 `relay/model-leaderboards.json`；第二个参数可另指定模型报价目录。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。
@@ -486,7 +488,7 @@ COUNTRY EXPANSION COMPLETE
 ## CODING EXPANSION（2026-12-10，按 ADDENDUM-CODING.md）
 
 在国家页之外加一节国内编程套餐：`/plan/` 索引 + 每家厂商一页 + 每家一页用量计算器。数据来自
-hvoyai/awesome-ai-api 的 `coding-plans.json`（125 个套餐、25 家厂商，generatedAt 2026-12-09），
+禾维 AI 的 `coding-plans.json`（125 个套餐、25 家厂商，generatedAt 2026-12-09），
 快照放在 `reference/coding-plans.json`，与 awesomeaiapi-cc/data-requests/ 的副本 sha256 一致。
 处理逻辑放在 `scripts/coding-plans.mjs`，生成器、校验器、同步脚本三处共用同一份，数字只算一次。
 
@@ -542,7 +544,7 @@ Kimi、腾讯云、华为云、火山方舟、百度千帆、智谱、阿里云�
 
 ### 同步
 
-`scripts/sync-coding-plans.mjs` 从 awesome-ai-api 拉 `coding-plans.json`，先用 `loadCodingPlans` 校验结构，
+`scripts/sync-coding-plans.mjs` 从禾维 AI 拉 `coding-plans.json`，先用 `loadCodingPlans` 校验结构，
 再写进 `reference/`。`--check` 只比较不写入，过期时以 exit 1 退出。本次构建时该地址从本机不可达，
 快照是从 awesomeaiapi-cc/data-requests/ 复制的，sha256 已核对。
 
