@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '19 1,13 * * *' # 09:19 and 21:19 Asia/Shanghai
+    - cron: '21 1,5,9,13 * * *' # 09:21, 13:21, 17:21, 21:21 Asia/Shanghai
   workflow_dispatch:
 permissions:
   contents: read
