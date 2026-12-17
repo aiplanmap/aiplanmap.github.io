@@ -24,8 +24,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Check authenticated downloads
-        run: node --test scripts/exports.test.mjs
+      - name: Check authenticated downloads and USD pricing
+        run: node --test scripts/exports.test.mjs scripts/site/guides.test.mjs
       - name: Refresh official plans and authenticated exports
         env:
           EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY }}

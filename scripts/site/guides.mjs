@@ -5,8 +5,47 @@ import { advice, benefits, faq, reviewed, sources, focusMarkets } from './benefi
 
 const usd = (n) => '$' + n.toFixed(2);
 const web = (p) => p.quotes.find((q) => q.code === 'US' && q.channel === '官网');
-const localUSD = (q) => Number(q.local.slice(4).replaceAll(',', ''));
+function localUSD(q) {
+  const amount = Number(q.local.slice(4).replaceAll(',', ''));
+  assert(q.local.startsWith('USD ') && Number.isFinite(amount) && amount > 0, `Invalid USD price: ${q.local}`);
+  return amount;
+}
 const sticker = (p) => localUSD(web(p));
+
+// Markets can refresh on different days. USD/CNY is shared by FX day and channel,
+// not by plan. Prefer a large sticker to minimize rounding in the CNY amount.
+const rateKey = (q) => `${q.fx}:${q.channel}`;
+function usdReferences(offers) {
+  const refs = new Map();
+  for (const plan of offers) {
+    for (const q of plan.quotes) {
+      if (!q.local.startsWith('USD ')) continue;
+      assert(Number.isFinite(q.price) && q.price > 0);
+      const key = rateKey(q);
+      if (q.price > (refs.get(key)?.price ?? 0)) refs.set(key, q);
+    }
+  }
+  return refs;
+}
+function dollarQuotes(plan, refs) {
+  return plan.quotes
+    .map((q) => {
+      if (q.local.startsWith('USD ')) return { ...q, usd: localUSD(q) };
+      const ref = plan.quotes.find((x) => x.code === 'US' && x.channel === q.channel && x.fx === q.fx)
+        ?? refs.get(rateKey(q));
+      if (!ref) return { ...q, usd: null };
+      const value = (q.price * localUSD(ref)) / ref.price;
+      assert(Number.isFinite(value) && value > 0);
+      return { ...q, usd: value };
+    })
+    .sort((a, b) => (a.usd ?? Infinity) - (b.usd ?? Infinity));
+}
+const dollarPrice = (q) => q.usd === null ? 'USD unavailable' : usd(q.usd);
+function fxNote(plans) {
+  return plans.some((p) => p.quotes.some((q) => q.usd === null))
+    ? '<p class="note">Quotes without a same-day USD rate for their channel show local prices only and are excluded from USD comparisons.</p>'
+    : '';
+}
 const inMarket = (name) =>
   ['United States', 'Philippines', 'United Kingdom', 'Netherlands', 'United Arab Emirates'].includes(name)
     ? 'the ' + name
@@ -152,14 +191,15 @@ function pricesByCountry(list, en, all = true) {
               const q = p.quotes.find((x) => x.code === code);
               if (!q) return '<td>—</td>';
               const value = en ? q.usd : q.price;
-              const attr = all ? ` data-price="${value}"` : '';
-              return `<td${attr}>${link(en ? english(p.path) : p.path, en ? usd(value) : money(value))}<small>${e(en ? channel(q) : q.channel)} · ${e(q.local)}</small></td>`;
+              const attr = all && value !== null ? ` data-price="${value}"` : '';
+              return `<td${attr}>${link(en ? english(p.path) : p.path, en ? dollarPrice(q) : money(value))}<small>${e(en ? channel(q) : q.channel)} · ${e(q.local)}</small></td>`;
             })
             .join('')}</tr>`,
       ),
       all ? 'matrix sortable-prices' : 'matrix',
     ) +
-    '</div>'
+    '</div>' +
+    (en ? fxNote(list) : '')
   );
 }
 function upgrade(group, en) {
@@ -183,7 +223,7 @@ function example(key, group, en) {
   const plan = group.find((p) => p.slug === (key === 'chatgpt' ? 'plus' : 'max-5x'));
   const code = key === 'chatgpt' ? 'PH' : 'US';
   const quotes = plan.quotes.filter((q) => q.code === code);
-  if (quotes.length < 2) return '';
+  if (quotes.length < 2 || quotes.some((q) => q.usd === null)) return '';
   const cost = (q) => (en ? usd(q.usd) : money(q.price));
   const where = en ? quotes[0].en : quotes[0].region;
   const text = quotes
@@ -288,7 +328,7 @@ function estimator(group, en) {
 function englishPrices(key, group, date) {
   const brand = brands[key],
     base = `/en/${key}/`;
-  const footer = `<p class="note">Prices checked ${date}. Non-USD prices are converted through CNY using the same channel’s USD exchange rate. Local taxes and eligibility can differ.</p>`;
+  const footer = `<p class="note">Prices checked ${date}. Non-USD prices are converted through CNY using the same channel’s USD exchange rate. Local taxes and eligibility can differ.</p>` + fxNote(group);
   for (const p of group) {
     const low = p.quotes[0],
       regions = new Map(p.quotes.map((q) => [q.code, q.en]));
@@ -298,7 +338,7 @@ function englishPrices(key, group, date) {
       ['Country / channel', 'Local price', 'USD / month', 'Checked'],
       p.quotes.map(
         (q) =>
-          `<tr data-code="${q.code}" data-store="${channel(q)}"><td>${e(q.en)}<small>${out(q.url, channel(q))}</small></td><td>${e(q.local)}<small>${e(tax[q.tax])}</small></td><td><b>${usd(q.usd)}</b></td><td>${e(q.date)}</td></tr>`,
+          `<tr data-code="${q.code}" data-store="${channel(q)}"><td>${e(q.en)}<small>${out(q.url, channel(q))}</small></td><td>${e(q.local)}<small>${e(tax[q.tax])}</small></td><td><b>${dollarPrice(q)}</b></td><td>${e(q.date)}</td></tr>`,
       ),
       'matrix',
     );
@@ -330,14 +370,14 @@ function englishPrices(key, group, date) {
       ['Subscription', 'Channel', 'Local price', 'USD / month', 'Tax'],
       local.map(
         ([p, q]) =>
-          `<tr><th scope="row">${link(english(p.path), p.name)}</th><td>${out(q.url, channel(q))}</td><td>${e(q.local)}</td><td>${usd(q.usd)}</td><td>${e(tax[q.tax])}</td></tr>`,
+          `<tr><th scope="row">${link(english(p.path), p.name)}</th><td>${out(q.url, channel(q))}</td><td>${e(q.local)}</td><td>${dollarPrice(q)}</td><td>${e(tax[q.tax])}</td></tr>`,
       ),
       'matrix',
     );
     const savings = group
       .map((p) => {
         const quotes = p.quotes.filter((q) => q.code === code);
-        if (quotes.length < 2) return '';
+        if (quotes.length < 2 || quotes.some((q) => q.usd === null)) return '';
         const diff = quotes.at(-1).usd - quotes[0].usd;
         return `<tr><th scope="row">${e(p.name)}</th><td>${diff < 0.005 ? 'Same to the cent' : channel(quotes[0])}</td><td>${usd(diff)}</td></tr>`;
       })
@@ -366,8 +406,8 @@ function englishPrices(key, group, date) {
   }
   const ranks = group.map((p) => {
     const seen = new Set();
-    const top = p.quotes.filter((q) => !seen.has(q.code) && seen.add(q.code)).slice(0, 5);
-    return `<tr><td>${link(english(p.path), p.name)}</td>${top.map((q) => `<td>${e(q.en)}<small>${usd(q.usd)} · ${channel(q)}</small></td>`).join('')}</tr>`;
+    const top = p.quotes.filter((q) => q.usd !== null && !seen.has(q.code) && seen.add(q.code)).slice(0, 5);
+    return `<tr><td>${link(english(p.path), p.name)}</td>${top.map((q) => `<td>${e(q.en)}<small>${dollarPrice(q)} · ${channel(q)}</small></td>`).join('')}</tr>`;
   });
   page(
     base + 'cheapest/',
@@ -383,25 +423,11 @@ function englishPrices(key, group, date) {
 export function guides({ offers, globalDate }) {
   const groups = {},
     original = {};
+  const refs = usdReferences(offers);
   for (const key of guided) {
     const group = offers.filter((p) => p.brand === key).sort((a, b) => sticker(a) - sticker(b));
-    // Keep cents on USD stickers; for other currencies use the channel's own USD quote from the same FX day.
     original[key] = group;
-    groups[key] = group.map((p) => ({
-      ...p,
-      quotes: p.quotes
-        .map((q) => {
-          const ref = p.quotes.find((x) => x.code === 'US' && x.channel === q.channel && x.fx === q.fx);
-          assert(
-            ref?.local.startsWith('USD ') && ref.price > 0,
-            `Missing USD reference: ${p.id} ${q.channel}`,
-          );
-          const usd = q.local.startsWith('USD ') ? localUSD(q) : (q.price * localUSD(ref)) / ref.price;
-          assert(Number.isFinite(usd) && usd > 0);
-          return { ...q, usd };
-        })
-        .sort((a, b) => a.usd - b.usd),
-    }));
+    groups[key] = group.map((p) => ({ ...p, quotes: dollarQuotes(p, refs) }));
     hub(key, group, false, globalDate);
     hub(key, groups[key], true, globalDate);
     englishPrices(key, groups[key], globalDate);
