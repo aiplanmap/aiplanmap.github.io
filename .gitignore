@@ -2,4 +2,5 @@
 /v2/
 /reference/
 /dist/
+/.price-history/
 /node_modules/

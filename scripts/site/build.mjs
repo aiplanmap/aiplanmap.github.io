@@ -9,6 +9,8 @@ import { codingPages, sellerPath } from './coding.mjs';
 import { guides } from './guides.mjs';
 import { tools } from './tools.mjs';
 import { verify } from './check.mjs';
+import { atlasPages } from './atlas.mjs';
+import { latestDay, latestTrends } from './archive.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const catalog = 'assets/catalog.js';
@@ -64,12 +66,31 @@ const client = {
   codingDate,
   relayDate,
 };
+const atlasFile = 'scripts/site/usd-snapshot.json';
+// The checkout needs only display fields for an offline rebuild, not the D1 change log.
+const atlas =
+  mode === '--refresh' || process.argv.includes('--usd')
+    ? { snapshot: latestDay(), trends: latestTrends() }
+    : JSON.parse(read(atlasFile));
+atlas.snapshot.quotes = atlas.snapshot.quotes
+  .filter((q) => q.usd != null)
+  .map(({ plan, code, channel, currency, amount, usd, fxDate }) => ({
+    plan,
+    code,
+    channel,
+    currency,
+    amount,
+    usd,
+    fxDate,
+  }));
+atlasPages(atlas.snapshot, atlas.trends, offers);
 globalPages(data);
 codingPages(data);
 tools(data);
 guides(data);
 localizePages();
 const output = new Map([[catalog, prefix + JSON.stringify(client).replaceAll('<', '\\u003c') + ';\n']]);
+output.set(atlasFile, JSON.stringify(atlas) + '\n');
 const filename = (url) => url.slice(1) + 'index.html';
 for (const [url, page] of pages) output.set(filename(url), page.html);
 const ordered = [...pages.entries()].sort(([a], [b]) => a.localeCompare(b));
@@ -79,7 +100,7 @@ output.set(
 );
 output.set(
   'llms.txt',
-  `# AIPlanMap · AI 套餐价格对比\n\n> ${offers.length} 个全球订阅，${regions.size} 个地区；${sellers.size} 家国内厂商，${coding.length} 个编程档位。\n\n月费按当地标价折人民币，首月优惠不代表续费价。估算额度与官方额度分开标注。\n\n## 价格与工具\n\n${ordered.map(([url, p]) => `- [${p.title}](${origin + url})`).join('\n')}\n`,
+  `# AIPlanMap · AI 套餐价格对比\n\n> ${atlas.snapshot.plans.length} 个全球订阅，${atlas.snapshot.regions.length} 个地区。\n\n最低价与价格走势按美元比较。年付折算月均价，周付单列。指数以美区价格为基准。\n\n## 价格与工具\n\n${ordered.map(([url, p]) => `- [${p.title}](${origin + url})`).join('\n')}\n`,
 );
 verify(data, pages, output, root);
 // Never silently orphan an existing indexed page if a vendor or product disappears.
@@ -103,5 +124,5 @@ for (const file of changed) {
   fs.renameSync(temp, target);
 }
 console.log(
-  `已验证 ${pages.size} 个静态页面，${offers.length} 个全球套餐、${regions.size} 个地区、${quotes.length} 条有效报价、${sellers.size} 家厂商、${coding.length} 个编程档位。更新 ${changed.length} 个文件。`,
+  `已验证 ${pages.size} 个静态页面，${atlas.snapshot.plans.length} 个全球套餐、${atlas.snapshot.regions.length} 个地区、${atlas.snapshot.quotes.filter((q) => q.usd).length} 条有效美元报价、${sellers.size} 家厂商、${coding.length} 个编程档位。更新 ${changed.length} 个文件。`,
 );

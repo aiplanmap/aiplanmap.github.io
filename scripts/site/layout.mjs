@@ -18,8 +18,7 @@ export const out = (url, text) =>
   `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)} ↗</a>`;
 export const recharge = ['https://www.hvoyai.com/recharge/', '去禾维 AI 比较第三方代充价格'];
 const relatedLink = ([url, title]) => (url.startsWith('https://') ? out(url, title) : link(url, title));
-export const links = (items) =>
-  `<div class="links">${items.map(relatedLink).join('')}</div>`;
+export const links = (items) => `<div class="links">${items.map(relatedLink).join('')}</div>`;
 export const section = (title, html, more) =>
   `<section><div class="bar"><h2>${e(title)}</h2>${more ? relatedLink(more) : ''}</div>${html}</section>`;
 export const table = (headers, rows, cls = '') =>
@@ -92,7 +91,17 @@ export function page(url, tab, title, desc, body, date, parents = [], name = tit
   const canonical = origin + url;
   const en = url.startsWith('/en/');
   const lang = en ? 'en' : 'zh-CN';
-  const menu = en ? enNav : nav;
+  const atlas = url === '/' || tab === '/price-index/' || url.startsWith('/usd/');
+  const menu = en
+    ? enNav
+    : atlas
+      ? [
+          ['/', '订阅最低价'],
+          ['/price-index/', '国家价格指数'],
+          ['/regions/', '地区查价'],
+          ['/compare/', '套餐对比'],
+        ]
+      : nav;
   if (!en && (tab === '/chatgpt/' || tab === '/claude/')) {
     parents = [[tab, brands[tab.split('/')[1]]], ...parents];
     tab = '/subscriptions/';
@@ -140,7 +149,7 @@ export function page(url, tab, title, desc, body, date, parents = [], name = tit
 <link rel="canonical" href="${canonical}">
 <!--alternates-->
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/og-image.svg">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css">${atlas ? '<link rel="stylesheet" href="/assets/atlas.css"><script defer src="/assets/atlas.js"></script>' : ''}
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>
 ${url === '/' ? toutiao : ''}
 ${stats}
@@ -151,13 +160,13 @@ ${stats}
 <nav aria-label="${en ? 'Main navigation' : '主导航'}">${menu.map(([href, text]) => `<a href="${href}"${tab === href ? ' aria-current="' + (url === tab ? 'page' : 'true') + '"' : ''}>${text}</a>`).join('')}</nav>
 ${en ? '' : link('/method/', '数据说明', 'method')}<!--language--></div></header>
 <main id="main" class="wrap">${crumbs}${heading}${body}</main>
-<footer class="wrap"><div><strong>AIPlanMap</strong><small>${en ? `Data: ${date} · USD estimates. Check local taxes and eligibility at checkout.` : `数据日期 ${date} · 人民币参考价，支付金额与购买资格以厂商为准。`}</small></div>${links(
+<footer class="wrap"><div><strong>AIPlanMap</strong><small>${en ? `Data: ${date} · USD estimates. Check local taxes and eligibility at checkout.` : `数据日期 ${date} · ${atlas ? '美元' : '人民币'}参考价，支付金额与购买资格以厂商为准。`}</small></div>${links(
     en
       ? enNav.slice(1, 4)
       : [
           ['/method/', '价格口径'],
           ['/compare/', '套餐对比'],
-          ['/calculator/', '成本计算器'],
+          atlas ? ['/subscriptions/', '人民币标价'] : ['/calculator/', '成本计算器'],
         ],
   )}</footer>
 <div class="tray" hidden><div class="wrap" id="selection"></div></div><div id="message" role="status" hidden></div>

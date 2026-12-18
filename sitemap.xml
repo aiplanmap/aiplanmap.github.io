@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aiplanmap.github.io/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/calculator/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://aiplanmap.github.io/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/chatgpt/cheapest/</loc><lastmod>2026-12-13</lastmod></url>
@@ -31,29 +31,93 @@
   <url><loc>https://aiplanmap.github.io/compare/claude-pro-vs-max/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/compare/kimi-vs-minimax/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://aiplanmap.github.io/compare/zhipu-vs-kimi/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/bo/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/eg/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/in/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ae/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ar/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/at/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/au/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/be/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/bg/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/bh/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/bo/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/br/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ca/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ch/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/cl/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/co/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/cy/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/cz/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/de/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/dk/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ee/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/eg/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/es/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/fi/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/fr/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/gb/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/gf/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/gp/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/gr/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/hk/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/hr/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/hu/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/id/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ie/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/il/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/in/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/in/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/jp/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/is/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/it/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/jp/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/jp/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/jp/claude/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/mx/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/nz/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ke/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/kr/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/kw/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/kz/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/lt/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/lu/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/lv/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/mf/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/mq/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/mt/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/mx/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/my/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ng/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/nl/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/no/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/nz/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/nz/claude/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/pe/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/ph/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/om/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/pe/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ph/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/ph/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/ph/claude/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/ph/gemini/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/pk/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/pk/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/pk/claude/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/sg/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/pl/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/pt/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/qa/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/re/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ro/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/rs/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/sa/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/se/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/sg/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/sg/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/tr/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/si/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/sk/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/th/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/tr/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/tr/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://aiplanmap.github.io/country/us/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/tw/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/tz/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/ua/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/us/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/country/us/claude/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/vn/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/yt/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/country/za/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/en/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/en/chatgpt/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/en/chatgpt/cheapest/</loc><lastmod>2026-12-13</lastmod></url>
@@ -207,6 +271,101 @@
   <url><loc>https://aiplanmap.github.io/plan/zhipu/coding-plan-lite/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://aiplanmap.github.io/plan/zhipu/coding-plan-max/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://aiplanmap.github.io/plan/zhipu/coding-plan-pro/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/price-index/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://aiplanmap.github.io/regions/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://aiplanmap.github.io/subscriptions/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/base44/builder-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/base44/builder-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/base44/pro-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/base44/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/base44/starter-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/base44/starter-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/captions/basic-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/captions/basic-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/captions/basic-weekly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/captions/frontier-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/captions/max-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/captions/max-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/character-ai/lite-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/character-ai/lite-weekly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/character-ai/plus-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/character-ai/plus-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/chatgpt/go-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/chatgpt/plus-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/chatgpt/pro-100/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/chatgpt/pro-200/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/chatgpt/pro-500/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/claude/max-20x-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/claude/max-5x-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/claude/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/copilot/microsoft-365-family-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/copilot/microsoft-365-family-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/copilot/microsoft-365-personal-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/copilot/microsoft-365-personal-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/copilot/microsoft-365-premium-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/copilot/microsoft-365-premium-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/cursor/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/cursor/pro-plus-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/cursor/ultra-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/dreamina/advanced-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/dreamina/advanced-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/dreamina/basic-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/dreamina/basic-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/dreamina/standard-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/dreamina/standard-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/gemini/ai-plus/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/gemini/ai-pro/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/gemini/ai-ultra/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/gemini/web-v1-ai-ultra-100/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/github-copilot/copilot-max-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/github-copilot/copilot-pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/github-copilot/copilot-pro-plus-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/grok-x/premium/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/grok-x/super/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/grok-x/ultra/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/heygen/creator-credit-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/heygen/creator-credit-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/heygen/creator-credit-weekly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/heygen/pro-1000-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/heygen/pro-1500-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/heygen/pro-2000-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kimi/moderato-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kimi/plus-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kimi/pro-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kimi/ultra-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kling-ai/premier-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kling-ai/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kling-ai/standard-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/kling-ai/standard-weekly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/le-chat/pro-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/le-chat/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/leonardo-ai/essential-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/leonardo-ai/essential-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/leonardo-ai/premium-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/leonardo-ai/premium-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/leonardo-ai/ultimate-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/leonardo-ai/ultimate-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/lovable/business-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/lovable/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/manus/plus-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/manus/pro-4000-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/manus/pro-8000-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/perplexity/max-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/perplexity/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/poe/basic-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/poe/basic-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/poe/monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/poe/plus-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/poe/plus-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/replit/core-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/replit/core-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/runwayml/max-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/runwayml/pro-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/runwayml/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/runwayml/standard-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/runwayml/standard-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/suno/premier-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/suno/premier-monthly/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/suno/pro-annual/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://aiplanmap.github.io/usd/suno/pro-monthly/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

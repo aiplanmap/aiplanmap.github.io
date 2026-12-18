@@ -240,7 +240,8 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
     area,
     `全球 ${regions.size} 个地区的 AI 订阅月费`,
     `按国家和地区查询 ${offers.length} 档订阅。每格显示当地最低人民币月费和对应渠道，缺少有效报价时留空标注。`,
-    countryNav(regions) +
+    links([['/price-index/', '全部国家及地区 · 美元价格与指数']]) +
+      countryNav(regions) +
       section(
         '地区价格总表',
         `<div class="filters js"><label>查找地区 <input type="search" data-region-search placeholder="例如：日本、JP"></label>${select(
@@ -258,28 +259,25 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
     const combos = Object.keys(brands).filter(
       (k) => focusMarkets[k]?.includes(code) || (k === 'gemini' && code === 'PH'),
     );
-    for (const product of ['', ...combos]) {
-      const list = offers.filter((p) => (!product || product === p.brand) && best(p, code));
+    for (const product of combos) {
+      const list = offers.filter((p) => product === p.brand && best(p, code));
       const items = list.flatMap((p) => p.quotes.filter((q) => q.code === code).map((q) => [p, q]));
-      const title = `${name}${product ? ' ' + brands[product] : ' AI'} 订阅价格`;
+      const title = `${name} ${brands[product]} 订阅价格`;
       const cheaper = list.filter((p) => best(p, code).price < best(p, 'US').price - 0.005).length;
       const typical = list.find((p) => p.slug === (product === 'chatgpt' ? 'plus' : 'pro'));
       const channels = typical?.quotes.filter((q) => q.code === code) || [];
-      const sample =
-        product && channels.length
-          ? `${name} ${typical.name}：${channels.map((q) => q.channel + ' ' + q.local).join('，')}。`
-          : '';
+      const sample = channels.length
+        ? `${name} ${typical.name}：${channels.map((q) => q.channel + ' ' + q.local).join('，')}。`
+        : '';
       const desc =
         sample +
         `${name}共收录 ${list.length} 个套餐、${items.length} 条渠道报价。${code === 'US' ? '美国月费作为其他地区的比价基准。' : `其中 ${cheaper} 档的最低标价折合人民币后低于美国。`}`;
-      const children = product
-        ? [
-            [`/${product}/`, brands[product] + ' 套餐与价格'],
-            [`/${product}/cheapest/`, brands[product] + ' 低价区'],
-          ]
-        : combos.map((k) => [path + k + '/', name + ' ' + brands[k]]);
+      const children = [
+        [`/${product}/`, brands[product] + ' 套餐与价格'],
+        [`/${product}/cheapest/`, brands[product] + ' 低价区'],
+      ];
       page(
-        path + (product ? product + '/' : ''),
+        path + product + '/',
         area,
         title,
         desc,
@@ -291,8 +289,8 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
             links(featured.filter((c) => c !== code).map((c) => [countryPath(c), regions.get(c)])),
           ),
         globalDate,
-        product ? [[path, name]] : [],
-        product ? brands[product] : name,
+        [[path, name]],
+        brands[product],
       );
     }
   }

@@ -1,5 +1,30 @@
 # AIPlanMap — 多页面比价站 / aiplanmap.github.io
 
+## 美元价格与历史（2026-12-18）
+
+GitHub Pages 仅发布静态文件。数据库 `aiplanmap-prices` 已在 Cloudflare D1 初始化。除旧版 `EXPORT_DATA_API_KEY` 外，需在仓库 Settings → Secrets and variables → Actions 配置 `CLOUDFLARE_ACCOUNT_ID` 和仅限目标账户、具备 D1 Edit 权限的 `CLOUDFLARE_API_TOKEN`。不要上传本地 Wrangler OAuth 令牌。CI 按原时刻每天运行四次；若 D1 同步失败则停止构建，不以空数据发布。以下命令在仓库根目录执行：
+
+```sh
+node scripts/site/build.mjs --offline    # 直接使用仓库展示快照，离线重建
+node scripts/site/build.mjs --check      # 只读检查整站
+node --test scripts/site/*.test.mjs scripts/exports.test.mjs
+node scripts/site/archive.mjs --local --refresh  # 只更新本地 .price-history/usd.sqlite 及缓存
+node scripts/site/build.mjs --offline --usd      # 用最近一次同步缓存与原人民币目录重建
+# 生产：先确认 Wrangler 的目标账户，--remote 会写入真实 D1
+node scripts/site/archive.mjs --remote --refresh && node scripts/site/build.mjs --refresh
+```
+
+`archive.mjs --remote --init` 仅用于新库建表。`--file feed.json` 可代替 `--refresh` 读取完整 v2 接口响应。D1 是历史数据源；`.price-history/` 仅为本地工作目录，不提交或发布。`scripts/site/usd-snapshot.json` 是可离线重建的展示快照，不含凭据，非数据库备份。旧的 `prices.sqlite` 与 `daily/*.json.gz` 基于人民币，不用于美元走势。需要独立备份时可用 `wrangler d1 export aiplanmap-prices --remote --output .price-history/backup-YYYY-MM-DD.sql`，用实际日期替换占位符，另行妥善存放。
+
+每天以北京时间最后一份通过校验的完整响应为准，不保存盘中变动。`price_history` 记录当地标价、税费调整后的比价金额、状态或可用性变化及消失事件。`exchange_rates` 按观察日、渠道、币种、来源汇率日存美元交叉汇率，`fx_exceptions` 标出非主流汇率日。缺失同渠道同日 USD 参考汇率则不参与比价。`usd_history` 还原逐日美元价，周付按周，年付除 12，其余取月费；`daily_lowest_prices`、`daily_country_index` 直接保存每日比较结果。断采不插值，样本版本变化时指数曲线断开。示例：
+
+```sql
+SELECT day, currency, amount, net, usd_rate, usd FROM usd_history
+WHERE plan='chatgpt/plus-monthly/monthly' AND code='PH' AND channel='web_direct' ORDER BY day;
+```
+
+## 兼容原有人民币标价、套餐指南及编程套餐页面
+
 在线同步前，在仓库 Settings → Secrets and variables → Actions 添加 `EXPORT_DATA_API_KEY`（只填密钥，不含 `Bearer ` 前缀）。本地同步使用同名环境变量。只有同步步骤接收密钥；缺少密钥或下载失败即停止，离线构建不需要密钥。 编程套餐与模型报价须为同一批次，三个官方订阅接口不携带密钥。
 
 2026-12-12 起，根目录是 GitHub Pages 正式静态文件，不再把旧版 `dist/` 复制到站点。`v2/` 是本地保留的第一版单页草稿，不参与发布。以下命令在仓库根目录运行，正式构建使用 Node.js 22，无第三方运行时依赖：
@@ -7,7 +32,7 @@
 ```sh
 node scripts/site/build.mjs --check     # 只读校验所有页面与目录数据
 node scripts/site/build.mjs --offline   # 修改模板后用 assets/catalog.js 离线重建
-node scripts/site/build.mjs --refresh   # 从三个公开接口和两个鉴权接口刷新并重建
+node scripts/site/build.mjs --refresh   # 先运行上方 archive.mjs 同步，再刷新原有三个公开接口和两个鉴权接口
 ```
 
 `--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`、`coding/coding-plans.json` 和 `relay/model-leaderboards.json`；第二个参数可另指定模型报价目录。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。

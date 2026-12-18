@@ -17,6 +17,7 @@ function load(route, local = false) {
   Object.defineProperty(d, 'currentScript', { value: $('script[src$="site.js"]') });
   window.eval(catalog);
   window.eval(app);
+  if ($('script[src$="atlas.js"]')) window.eval(read('assets/atlas.js'));
   const change = (sel, value, event = 'change') => {
     const field = $(sel);
     field.value = value;
@@ -27,16 +28,16 @@ function load(route, local = false) {
 }
 {
   const { $, change } = load('./', true);
-  change('#term', 'ChatGPT plans', 'input');
-  assert.match($('#matches a').href, /planmap\/chatgpt\/index.html/);
-  change('#term', 'Claude Code', 'input');
-  assert.match($('#matches a').href, /claude\/code\/index.html/);
-  change('#term', 'Gemini Pro', 'input');
-  assert.match($('#matches a').href, /gemini\/ai-pro\/index.html/);
-  change('#term', '菲律宾', 'input');
-  assert.match($('#matches a').href, /country\/ph\/index.html/);
-  change('#term', '华为云', 'input');
-  assert.match($('#matches a').href, /plan\/huawei\/token-plan-/);
+  change('#query', 'ChatGPT Plus', 'input');
+  assert.match($('article:not([hidden]) a').href, /planmap\/usd\/chatgpt\/go-monthly\/index.html/);
+  assert.equal($('article:not([hidden]) h2').textContent, 'ChatGPT');
+  change('#query', 'Cursor', 'input');
+  assert.equal($('article:not([hidden]) h2').textContent, 'Cursor');
+  change('#country', '菲律宾', 'input');
+  assert.match($('[data-search]:not([hidden]) a').href, /country\/ph\/index.html/);
+  assert.equal($('#no-country').hidden, true);
+  change('#country', 'xyzxyz', 'input');
+  assert.equal($('#no-country').hidden, false);
   assert.match($('nav a').href, /planmap\/index.html/);
 }
 {

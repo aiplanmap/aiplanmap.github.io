@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { page, e, link, links, out, section, table, brands, money, options, recharge } from './layout.mjs';
-import { best, subscriptionTable, matrix, featured, countryPath } from './global.mjs';
-import { codingTable, formatQuota } from './coding.mjs';
+import { best, matrix, featured } from './global.mjs';
+import { formatQuota } from './coding.mjs';
 import { benefits, sourceFor } from './benefits.mjs';
 
 const pairs = [
@@ -119,85 +119,25 @@ function comparisons({ offers, coding, regions, codingDate, globalDate }) {
   return entries;
 }
 export function tools(data) {
-  const { offers, coding, sellers, regions, globalDate, codingDate, relayDate, fxDate } = data;
-  const entries = comparisons(data);
-  const plus = offers.find((p) => p.id === 'chatgpt-plus-monthly');
-  const ph = plus.quotes.filter((q) => q.code === 'PH');
-  const search = `<form role="search" id="search" class="js"><input id="term" type="search" required placeholder="搜索套餐、模型、厂商或地区" aria-label="搜索套餐、模型、厂商或地区"><button class="primary">搜索</button></form><div id="matches" hidden></div>`;
-  const headline = `<section class="intro"><div><h1>AI 套餐价格对比</h1><p>查 ${regions.size} 个地区的订阅月费，比较 ${sellers.size} 家国内厂商的编程套餐。</p>${search}<div class="quick">${links(
-    [
-      ['/chatgpt/', 'ChatGPT 套餐'],
-      [plus.path, 'ChatGPT Plus'],
-      ['/gemini/', 'Gemini'],
-      ['/claude/', 'Claude 套餐'],
-      ['/plan/huawei/', '华为云'],
-      ['/plan/zhipu/', '智谱'],
-    ],
-  )}</div></div>
-  <aside><div><strong>ChatGPT Plus · 菲律宾</strong>${link('/country/ph/chatgpt/', '渠道明细 →')}</div>${ph.map((q) => `<div><span>${e(q.channel)}</span><span class="num">${e(q.local)}</span><b>${money(q.price)}</b></div>`).join('')}<small>当地标价折算 · 汇率 ${e(fxDate)}</small></aside></section>`;
-  const shortlist = [
-    'aliyun-bailian-token-plan-lite',
-    'huawei-token-plan-lite',
-    'zhipu-coding-plan-lite',
-    'minimax-m-plan-go',
-    'xiaomi-mimo-token-plan-lite',
-    'volcengine-ark-token-plan-small',
-  ]
-    .map((id) => coding.find((p) => p.id === id))
-    .filter(Boolean);
-  const home =
-    headline +
-    section(
-      '全球订阅月费',
-      links([...Object.entries(brands).map(([k, b]) => [`/${k}/`, b]), recharge]) +
-        subscriptionTable(offers.slice(0, 6), '', true),
-      ['/subscriptions/', `查看全部 ${offers.length} 档 →`],
-    ) +
-    section(
-      '按地区查价',
-      links(featured.slice(0, 7).map((c) => [countryPath(c), regions.get(c)])) +
-        matrix(offers.slice(0, 3), featured.slice(0, 5), regions),
-      ['/regions/', '全部地区 →'],
-    ) +
-    section(
-      '国内编程套餐',
-      links([
-        ['/plan/token-plan/', 'Token Plan'],
-        ['/plan/coding-plan/', 'Coding Plan'],
-        ['/calculator/', '计算使用成本'],
-      ]) + codingTable(shortlist, true),
-      ['/plan/', `查看全部 ${coding.length} 档 →`],
-    ) +
-    section(
-      '套餐怎么选？',
-      links([
-        ...entries,
-        ['/chatgpt/pro/', 'ChatGPT Pro 三档怎么选'],
-        ['/claude/code/', '用 Claude Code 选哪一档？'],
-      ]),
-      ['/compare/', '自选对比 →'],
-    );
-  page(
-    '/',
-    '/',
-    'AI 套餐价格对比：ChatGPT、Gemini、Claude 与国内编程套餐',
-    `比较 ${regions.size} 个地区的订阅价格和 ${sellers.size} 家厂商的编程套餐，查官网与 App Store 月费、额度和模型。`,
-    home,
-    codingDate,
-  );
+  const { globalDate, codingDate, relayDate, fxDate } = data;
+  comparisons(data);
   page(
     '/method/',
     '/method/',
     '数据来源与价格说明',
     'AIPlanMap 整理禾维 AI 的公开报价。订阅按当地标价折算，编程套餐将优惠和正常月费分开。',
     section(
-      '全球订阅',
-      `<p>价格核验日期 ${e(globalDate)}，汇率日期 ${e(fxDate)}。当地月度标价乘以对应人民币汇率，保留原始含税状态。比较前不四舍五入，展示至分。同一地区取官网和 App Store 中较低的有效标价。</p><p>报价不代表当地账户、支付方式或跨区购买资格。税费、发卡行汇率和结算价可能不同。本次未纳入 ${data.excluded} 条已过期、不可用或不参与比价的记录。</p><div class="links">${Object.entries(
-        brands,
-      )
-        .map(([k, b]) => out(`https://www.hvoyai.com/official-plans/${k}/`, b + ' 价格资料'))
-        .join('')}</div>`,
+      '美元比价与国家价格指数',
+      `<p>首页和价格趋势使用美元。官网、App Store 各自匹配同一汇率日的美元报价；无匹配则不参与美元比较。年付除以 12，周付按周展示。比价金额采用数据源提供的税费调整金额，可能与原币标价折算不同。${link('/price-index/', '查看指数样本与方法')}</p>`,
     ) +
+      section(
+        '人民币标价参考页',
+        `<p>价格核验日期 ${e(globalDate)}，汇率日期 ${e(fxDate)}。当地月度标价乘以对应人民币汇率，保留原始含税状态。比较前不四舍五入，展示至分。同一地区取官网和 App Store 中较低的有效标价。</p><p>报价不代表当地账户、支付方式或跨区购买资格。税费、发卡行汇率和结算价可能不同。本次未纳入 ${data.excluded} 条已过期、不可用或不参与比价的记录。</p><div class="links">${Object.entries(
+          brands,
+        )
+          .map(([k, b]) => out(`https://www.hvoyai.com/official-plans/${k}/`, b + ' 价格资料'))
+          .join('')}</div>`,
+      ) +
       section(
         '国内编程套餐',
         `<p>汇总日期 ${codingDate}。只收录人民币标价、面向个人且未标记停售的档位。各档上次核验日期和库存状态分别展示。首月价不代替正常月费；售罄或暂停新购的档位仅供历史参考。</p><p>推算额度标为「估算」。5 小时、每周、每月额度不能相加，积分和请求数也不等同于 Token。</p>${out('https://www.hvoyai.com/coding-plans/', '编程套餐资料')}`,
