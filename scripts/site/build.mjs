@@ -68,10 +68,18 @@ const client = {
 };
 const atlasFile = 'scripts/site/usd-snapshot.json';
 // The checkout needs only display fields for an offline rebuild, not the D1 change log.
+const manualExport = fresh && process.env.USE_ARCHIVED_USD === 'true';
 const atlas =
-  mode === '--refresh' || process.argv.includes('--usd')
+  (fresh && !manualExport) || process.argv.includes('--usd')
     ? { snapshot: latestDay(), trends: latestTrends() }
     : JSON.parse(read(atlasFile));
+if (manualExport) {
+  const { snapshot, trends } = atlas;
+  const age = Date.now() - Date.parse(snapshot.captured);
+  assert(age >= 0 && age <= 3600000, '手动发布要求一小时内采集的 D1 导出');
+  assert(trends.currency === 'USD' && trends.day === snapshot.day && snapshot.quotes.length > 0);
+  console.warn(`::warning::使用手动同步的 D1 导出 ${snapshot.captured}；本次未从 Actions 写入 D1`);
+}
 atlas.snapshot.quotes = atlas.snapshot.quotes
   .filter((q) => q.usd != null)
   .map(({ plan, code, channel, currency, amount, usd, fxDate }) => ({

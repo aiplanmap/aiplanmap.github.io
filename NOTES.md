@@ -14,6 +14,8 @@ node scripts/site/build.mjs --offline --usd      # 用最近一次同步缓存�
 node scripts/site/archive.mjs --remote --refresh && node scripts/site/build.mjs --refresh
 ```
 
+如果 Actions 无法访问 D1，可在本机先运行 `node scripts/site/archive.mjs --remote --refresh && node scripts/site/build.mjs --offline --usd`，核对并提交刚从生产库同步的展示快照及页面。仅在手动触发 Pages 时勾选 `archived_usd` 使用该快照（采集时间限一小时内），其它数据仍正常刷新。推送和定时任务不会自动降级。
+
 `archive.mjs --remote --init` 仅用于新库建表。`--file feed.json` 可代替 `--refresh` 读取完整 v2 接口响应。D1 是历史数据源；`.price-history/` 仅为本地工作目录，不提交或发布。`scripts/site/usd-snapshot.json` 是可离线重建的展示快照，不含凭据，非数据库备份。旧的 `prices.sqlite` 与 `daily/*.json.gz` 基于人民币，不用于美元走势。需要独立备份时可用 `wrangler d1 export aiplanmap-prices --remote --output .price-history/backup-YYYY-MM-DD.sql`，用实际日期替换占位符，另行妥善存放。
 
 每天以北京时间最后一份通过校验的完整响应为准，不保存盘中变动。`price_history` 记录当地标价、税费调整后的比价金额、状态或可用性变化及消失事件。`exchange_rates` 按观察日、渠道、币种、来源汇率日存美元交叉汇率，`fx_exceptions` 标出非主流汇率日。缺失同渠道同日 USD 参考汇率则不参与比价。`usd_history` 还原逐日美元价，周付按周，年付除 12，其余取月费；`daily_lowest_prices`、`daily_country_index` 直接保存每日比较结果。断采不插值，样本版本变化时指数曲线断开。示例：
