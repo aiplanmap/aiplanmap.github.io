@@ -26,6 +26,59 @@
         row.hidden = !row.dataset.search.toLowerCase().includes($('country').value.trim().toLowerCase());
       $('no-country').hidden = !!document.querySelector('[data-search]:not([hidden])');
     };
+  const search = document.querySelector('[data-region-search]');
+  if (search) {
+    const tabs = [...document.querySelectorAll('[data-zone-filter]')];
+    function updatePlaces() {
+      const zone = tabs.find((t) => t.getAttribute('aria-pressed') === 'true').dataset.zoneFilter;
+      const text = search.value.trim().toLowerCase();
+      let total = 0;
+      for (const group of document.querySelectorAll('[data-zone]')) {
+        let count = 0;
+        for (const place of group.querySelectorAll('[data-place]')) {
+          place.hidden =
+            (!!zone && zone !== group.dataset.zone) || !place.dataset.place.toLowerCase().includes(text);
+          if (!place.hidden) count++;
+        }
+        group.hidden = !count;
+        group.querySelector('.zone-count').textContent = count;
+        total += count;
+      }
+      document.querySelector('.shortcuts').hidden = !!(text || zone);
+      $('place-count').textContent = `${total} 个地区`;
+      $('place-empty').hidden = total > 0;
+    }
+    for (const tab of tabs)
+      tab.onclick = () => {
+        for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
+        updatePlaces();
+      };
+    search.oninput = updatePlaces;
+    updatePlaces();
+  }
+  if ($('local-query')) {
+    function updateProducts() {
+      const words = $('local-query').value.toLowerCase().trim().split(/\s+/);
+      const period = $('local-period').value;
+      let count = 0;
+      for (const block of document.querySelectorAll('.local-product')) {
+        let found = false;
+        for (const row of block.querySelectorAll('tbody tr')) {
+          const text = (block.dataset.product + ' ' + row.cells[0].textContent).toLowerCase();
+          row.hidden =
+            (!!period && row.dataset.period !== period) || !words.every((word) => text.includes(word));
+          if (!row.hidden) {
+            found = true;
+            count++;
+          }
+        }
+        block.hidden = !found;
+      }
+      $('local-count').textContent = count ? `${count} 个套餐` : '没有符合条件的套餐';
+    }
+    $('local-query').oninput = $('local-period').onchange = updateProducts;
+    updateProducts();
+  }
   for (const svg of document.querySelectorAll('.usd-trend svg')) {
     const points = Array.from(svg.querySelectorAll('circle'));
     const cursor = svg.querySelector('.cursor');

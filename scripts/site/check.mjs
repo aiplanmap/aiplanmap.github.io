@@ -77,13 +77,6 @@ export function verify(data, pages, output, root) {
   for (const [url, n] of depth)
     for (const target of edges.get(url)) if (!depth.has(target)) depth.set(target, n + 1);
   for (const [url] of pages) assert(depth.get(url) <= 3, `首页不可达或深度超过 3：${url}`);
-  for (const p of data.coding) {
-    const html = pages.get(p.path).html;
-    for (const text of [money(p.fee), p.date, ...p.quotas, p.status, ...p.models])
-      assert(html.includes(e(text)), `${p.id}: ${text}`);
-    if (p.intro != null) assert(html.includes(`首月价</dt><dd>${money(p.intro)}`), p.id);
-    if (p.estimated && p.fee > 0) assert(html.includes(`¥${(p.fee / p.limit).toFixed(4)}（估算）`), p.id);
-  }
   for (const p of data.offers) {
     const html = pages.get(p.path).html;
     assert.equal((html.match(/<tr data-price=/g) || []).length, p.quotes.length);

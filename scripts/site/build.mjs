@@ -4,8 +4,7 @@ import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { pages, origin, localizePages } from './layout.mjs';
 import { refresh } from './data.mjs';
-import { globalPages, featured } from './global.mjs';
-import { codingPages, sellerPath } from './coding.mjs';
+import { globalPages } from './global.mjs';
 import { guides } from './guides.mjs';
 import { tools } from './tools.mjs';
 import { verify } from './check.mjs';
@@ -16,38 +15,28 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const catalog = 'assets/catalog.js';
 const prefix = 'window.planMap=';
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const [mode, folder, relay] = process.argv.slice(2);
+const [mode, folder] = process.argv.slice(2);
 assert(
   ['--refresh', '--offline', '--check'].includes(mode),
-  '使用 --refresh [数据目录] [模型报价目录]、--offline 或 --check',
+  '使用 --refresh [数据目录]、--offline 或 --check',
 );
 const fresh = mode === '--refresh';
 let data;
 if (fresh) {
-  data = await refresh(folder, relay);
+  data = await refresh(folder);
 } else {
   // Never execute a data file when rebuilding from the public catalog.
   const text = read(catalog);
   assert(text.startsWith(prefix) && text.endsWith(';\n'));
-  const { plans, excluded, codingDate, relayDate } = JSON.parse(text.slice(prefix.length, -2));
-  data = {
-    offers: plans.filter((p) => !p.seller),
-    coding: plans.filter((p) => p.seller),
-    excluded,
-    codingDate,
-    relayDate,
-  };
+  const { plans, excluded } = JSON.parse(text.slice(prefix.length, -2));
+  data = { offers: plans.filter((p) => !p.seller), excluded };
 }
-const { offers, coding, codingDate, relayDate, excluded } = data;
+const { offers, excluded } = data;
 for (const p of offers) {
   // Keep the feed id for saved selections. The old Max 20x URL explains the official rename.
   if (p.id === 'claude-max-20x-monthly') p.name = 'Claude Ultra';
   p.path = p.id === 'claude-max-20x-monthly' ? '/claude/ultra/' : `/${p.brand}/${p.slug}/`;
   p.title = p.name;
-}
-for (const p of coding) {
-  p.path = sellerPath(p.brand) + p.id.slice(p.brand.length + 1) + '/';
-  p.title = p.seller + ' ' + p.name;
 }
 const quotes = offers.flatMap((p) => p.quotes);
 const dates = (key) => {
@@ -55,17 +44,8 @@ const dates = (key) => {
   return days.length === 1 ? days[0] : `${days[0]} 至 ${days.at(-1)}`;
 };
 const regions = new Map(quotes.map((q) => [q.code, q.region]).sort((a, b) => a[1].localeCompare(b[1], 'zh')));
-const sellers = new Map(coding.map((p) => [p.brand, p.seller]));
-Object.assign(data, { regions, sellers, globalDate: dates('date').slice(-10), fxDate: dates('fx') });
-const plans = [...offers, ...coding];
-const client = {
-  plans,
-  regions: Object.fromEntries(quotes.map((q) => [q.code, [q.region, q.en]])),
-  featured,
-  excluded,
-  codingDate,
-  relayDate,
-};
+Object.assign(data, { regions, globalDate: dates('date').slice(-10), fxDate: dates('fx') });
+const client = { plans: offers, excluded };
 const atlasFile = 'scripts/site/usd-snapshot.json';
 // The checkout needs only display fields for an offline rebuild, not the D1 change log.
 const manualExport = fresh && process.env.USE_ARCHIVED_USD === 'true';
@@ -91,13 +71,13 @@ atlas.snapshot.quotes = atlas.snapshot.quotes
     usd,
     fxDate,
   }));
-atlasPages(atlas.snapshot, atlas.trends, offers);
+const marketPrices = atlasPages(atlas.snapshot, atlas.trends, offers);
 globalPages(data);
-codingPages(data);
 tools(data);
 guides(data);
 localizePages();
 const output = new Map([[catalog, prefix + JSON.stringify(client).replaceAll('<', '\\u003c') + ';\n']]);
+output.set('assets/market-prices.js', marketPrices);
 output.set(atlasFile, JSON.stringify(atlas) + '\n');
 const filename = (url) => url.slice(1) + 'index.html';
 for (const [url, page] of pages) output.set(filename(url), page.html);
@@ -132,5 +112,5 @@ for (const file of changed) {
   fs.renameSync(temp, target);
 }
 console.log(
-  `已验证 ${pages.size} 个静态页面，${atlas.snapshot.plans.length} 个全球套餐、${atlas.snapshot.regions.length} 个地区、${atlas.snapshot.quotes.filter((q) => q.usd).length} 条有效美元报价、${sellers.size} 家厂商、${coding.length} 个编程档位。更新 ${changed.length} 个文件。`,
+  `已验证 ${pages.size} 个静态页面，${atlas.snapshot.plans.length} 个全球套餐、${atlas.snapshot.regions.length} 个地区、${atlas.snapshot.quotes.filter((q) => q.usd).length} 条有效美元报价。更新 ${changed.length} 个文件。`,
 );

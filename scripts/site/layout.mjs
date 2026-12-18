@@ -37,13 +37,11 @@ export const planLink = (p) => `<div class="product">${mark(p.brand)}${link(p.pa
 export const pick = (p) =>
   `<button type="button" class="add js" data-pick="${p.id}" aria-label="对比 ${e(p.title)}" aria-pressed="false">＋ 对比</button>`;
 export const nav = [
-  ['/', '首页'],
-  ['/subscriptions/', '全球订阅'],
+  ['/', '订阅最低价'],
+  ['/price-index/', '国家价格指数'],
   ['/regions/', '地区查价'],
-  ['/plan/', '编程套餐'],
   ['/compare/', '套餐对比'],
   ['/cheapest/', '低价排行'],
-  ['/calculator/', '计算器'],
 ];
 const verification = fs
   .readFileSync(new URL('verification.html', import.meta.url), 'utf8')
@@ -91,17 +89,15 @@ export function page(url, tab, title, desc, body, date, parents = [], name = tit
   const canonical = origin + url;
   const en = url.startsWith('/en/');
   const lang = en ? 'en' : 'zh-CN';
-  const atlas = url === '/' || tab === '/price-index/' || url.startsWith('/usd/');
-  const menu = en
-    ? enNav
-    : atlas
-      ? [
-          ['/', '订阅最低价'],
-          ['/price-index/', '国家价格指数'],
-          ['/regions/', '地区查价'],
-          ['/compare/', '套餐对比'],
-        ]
-      : nav;
+  const tool = ['/regions/', '/cheapest/', '/compare/'].includes(url);
+  const atlas =
+    tool ||
+    url === '/' ||
+    tab === '/price-index/' ||
+    url.startsWith('/usd/') ||
+    /^\/country\/[a-z]{2}\/$/.test(url);
+  const menu = en ? enNav : nav;
+  if (!en && tab === '/subscriptions/' && url !== tab) parents = [[tab, '人民币标价'], ...parents];
   if (!en && (tab === '/chatgpt/' || tab === '/claude/')) {
     parents = [[tab, brands[tab.split('/')[1]]], ...parents];
     tab = '/subscriptions/';
@@ -153,20 +149,20 @@ export function page(url, tab, title, desc, body, date, parents = [], name = tit
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')}</script>
 ${url === '/' ? toutiao : ''}
 ${stats}
-<script defer src="/assets/catalog.js"></script><script defer src="/assets/site.js"></script>
+${body.includes('data-pick=') ? '<script defer src="/assets/catalog.js"></script>' : ''}<script defer src="/assets/site.js"></script>${tool && url !== '/regions/' ? '<script defer src="/assets/market-prices.js"></script><script defer src="/assets/markets.js"></script>' : ''}
 </head><body>
 <a class="skip" href="#main">${en ? 'Skip to content' : '跳到正文'}</a>
 <header><div class="wrap top"><a class="brand" href="${home}"><img src="/favicon.svg" alt="" width="34" height="34">AIPlanMap</a>
 <nav aria-label="${en ? 'Main navigation' : '主导航'}">${menu.map(([href, text]) => `<a href="${href}"${tab === href ? ' aria-current="' + (url === tab ? 'page' : 'true') + '"' : ''}>${text}</a>`).join('')}</nav>
 ${en ? '' : link('/method/', '数据说明', 'method')}<!--language--></div></header>
-<main id="main" class="wrap">${crumbs}${heading}${body}</main>
+<main id="main" class="wrap${tool ? ' lookup' : ''}">${crumbs}${heading}${body}</main>
 <footer class="wrap"><div><strong>AIPlanMap</strong><small>${en ? `Data: ${date} · USD estimates. Check local taxes and eligibility at checkout.` : `数据日期 ${date} · ${atlas ? '美元' : '人民币'}参考价，支付金额与购买资格以厂商为准。`}</small></div>${links(
     en
       ? enNav.slice(1, 4)
       : [
           ['/method/', '价格口径'],
           ['/compare/', '套餐对比'],
-          atlas ? ['/subscriptions/', '人民币标价'] : ['/calculator/', '成本计算器'],
+          ['/subscriptions/', '人民币标价'],
         ],
   )}</footer>
 <div class="tray" hidden><div class="wrap" id="selection"></div></div><div id="message" role="status" hidden></div>

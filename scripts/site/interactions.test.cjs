@@ -4,8 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const read = (file) => fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
-const catalog = read('assets/catalog.js'),
-  app = read('assets/site.js');
+const catalog = read('assets/catalog.js');
+const marketData = read('assets/market-prices.js');
+const { plans: usdPlans, regions } = JSON.parse(marketData.slice('window.marketPrices='.length, -2));
 const { plans } = JSON.parse(catalog.slice('window.planMap='.length, -2));
 const plusPH = plans.find((p) => p.id === 'chatgpt-plus-monthly').quotes.filter((q) => q.code === 'PH');
 function load(route, local = false) {
@@ -14,10 +15,10 @@ function load(route, local = false) {
   const { window } = new JSDOM(read(file), { url: url.href, runScripts: 'outside-only' });
   const d = window.document,
     $ = (s) => d.querySelector(s);
-  Object.defineProperty(d, 'currentScript', { value: $('script[src$="site.js"]') });
-  window.eval(catalog);
-  window.eval(app);
-  if ($('script[src$="atlas.js"]')) window.eval(read('assets/atlas.js'));
+  for (const script of d.querySelectorAll('script[defer][src]')) {
+    Object.defineProperty(d, 'currentScript', { value: script, configurable: true });
+    window.eval(read('assets/' + path.basename(script.src)));
+  }
   const change = (sel, value, event = 'change') => {
     const field = $(sel);
     field.value = value;
@@ -41,21 +42,6 @@ function load(route, local = false) {
   assert.match($('nav a').href, /planmap\/index.html/);
 }
 {
-  const { $, visible, change } = load('/plan/');
-  assert.equal(visible(), 71);
-  change('[data-filter=seller]', '华为云');
-  assert.equal(visible(), 4);
-  change('[data-filter=budget]', '50');
-  assert.equal(visible(), 0);
-  assert(!$('.empty').hidden);
-  $('[data-reset]').click();
-  assert.equal(visible(), 71);
-  change('[data-filter=model]', 'GLM-5.1');
-  assert(visible() > 0 && visible() < 71);
-  change('[data-sort]', 'asc');
-  assert(Number($('tbody tr').dataset.price) === 0);
-}
-{
   const { $, change, visible } = load('/chatgpt/plus/');
   change('[data-filter=area]', 'PH');
   assert.equal(visible(), 2);
@@ -67,11 +53,30 @@ function load(route, local = false) {
   assert.equal(row.querySelector('.num b').textContent, `¥${official.price.toFixed(2)}`);
 }
 {
-  const { $, change, visible } = load('/regions/');
-  change('[data-region-search]', 'JP', 'input');
+  const { $, change, window } = load('/regions/');
+  const places = () => window.document.querySelectorAll('[data-place]:not([hidden])');
+  assert.equal(places().length, Object.keys(regions).length);
+  for (const term of ['日本', 'Japan', 'JP']) {
+    change('[data-region-search]', term, 'input');
+    assert.equal(places().length, 1);
+    assert.equal(places()[0].pathname, '/country/jp/');
+  }
+  $('[data-zone-filter="欧洲"]').click();
+  assert(!$('#place-empty').hidden);
+  change('[data-region-search]', '', 'input');
+  assert(places().length > 0 && $('#JP').hidden && !$('#GB').hidden);
+  $('[data-zone-filter=""]').click();
+  assert(!$('#JP').hidden);
+}
+{
+  const { $, change, visible } = load('/country/ph/');
+  change('#local-query', 'ChatGPT Plus', 'input');
   assert.equal(visible(), 1);
-  change('[data-filter=regionplan]', '2');
-  assert.equal($('#JP').querySelectorAll('td:not([hidden])').length, 1);
+  assert.match($('.local-product:not([hidden]) tr[data-period]:not([hidden])').textContent, /PHP/);
+  change('#local-period', 'annual');
+  assert.equal(visible(), 0);
+  change('#local-query', '', 'input');
+  assert(visible() > 0);
 }
 {
   const { $ } = load('/subscriptions/');
@@ -81,31 +86,52 @@ function load(route, local = false) {
   assert.match(target, /compare\/\?plans=chatgpt-plus-monthly,gemini-ai-pro/);
   const compare = load(target);
   compare.change('[name=country]', 'PH');
-  const lowest = Math.min(...plusPH.map((q) => q.price));
-  assert(compare.$('#comparison').textContent.includes(`¥${lowest.toFixed(2)}`));
+  const q = usdPlans.find((p) => p.id === 'chatgpt-plus-monthly').quotes.find((q) => q[0] === 'PH');
+  assert.equal(compare.$('#comparison b').textContent, '$' + q[1].toFixed(2));
+  assert.match(compare.$('#comparison').textContent, /Google AI Pro/);
   assert.match(compare.window.location.search, /region=PH/);
-  compare.change('[name=kind]', 'coding');
-  assert(compare.$('[name=country]').parentElement.hidden);
-  assert.equal(compare.$('#comparison table'), null);
+  assert.doesNotMatch(compare.$('#comparison').textContent, /¥/);
+  compare.change('.picker:nth-child(3) [name=product]', 'kling-ai');
+  compare.change('.picker:nth-child(3) [name=item]', 'kling-ai-standard-weekly');
+  assert.match(compare.$('#comparison').textContent, /不计算差价/);
+  const copy = load(compare.$('[data-copy]').dataset.url);
+  assert.equal(copy.$('#comparison').textContent, compare.$('#comparison').textContent);
+  compare.$('[type=reset]').click();
+  assert.equal(compare.$('[name=country]').value, '');
+  assert.equal(compare.$('.picker:nth-child(3) [name=product]').value, '');
 }
 {
-  const { $ } = load('/compare/?plans=baidu-qianfan-token-plan-mini,huawei-token-plan-lite');
-  for (const text of ['4.90', '9.90', '估算', '华为云']) assert($('#comparison').textContent.includes(text));
-  assert.equal($('[name=kind]').value, 'coding');
+  const { $, change } = load('/compare/?kind=global');
+  assert.match($('#comparison').textContent, /ChatGPT Plus/);
+  assert.match($('#comparison').textContent, /Claude Pro/);
+  change('.picker:nth-child(2) [name=product]', 'chatgpt');
+  assert($('.picker:nth-child(2) [value="chatgpt-plus-monthly"]').disabled);
+  const sparse = usdPlans.find((p) => p.quotes.length > 0 && !p.quotes.some((q) => q[0] === 'US'));
+  if (sparse) {
+    const cmp = load(`/compare/?plans=${sparse.id},chatgpt-plus-monthly&region=US`);
+    assert.match(cmp.$('#comparison').textContent, /暂无报价/);
+    assert.match(cmp.$('#comparison').textContent, /不计算差价/);
+  }
 }
 {
-  const { $, change } = load('/calculator/?plan=huawei-token-plan-lite');
-  assert.match($('output').textContent, /5.9000/);
-  change('[name=custom]', '2', 'input');
-  assert.match($('output').textContent, /20.00/);
-  change('[name=usage]', '100', 'input');
-  assert.match($('output').textContent, /超过/);
-  change('[name=usage]', '0', 'input');
-  assert.match($('output').textContent, /大于零/);
-  change('[name=plan]', 'volcengine-ark-token-plan-small', 'input');
-  change('[name=usage]', '1', 'input');
-  assert.match($('output').textContent, /API 月支出/);
-  assert($('[name=custom]').disabled);
+  const { $, change, visible, window } = load('cheapest/', true);
+  assert.equal(visible(), 10);
+  const plan = usdPlans.find((p) => p.id === 'chatgpt-plus-monthly');
+  assert.match($('.rank-list a').href, /country\/[a-z]{2}\/index.html/);
+  assert.equal($('.rank-list b').textContent, '$' + plan.quotes[0][1].toFixed(2));
+  $('#more-ranks').click();
+  assert.equal(visible(), plan.quotes.length);
+  assert.equal(
+    new Set([...window.document.querySelectorAll('.rank-list a')].map((a) => a.href)).size,
+    visible(),
+  );
+  change('[name=product]', 'suno');
+  change('[name=item]', 'suno-pro-annual');
+  assert.match($('.rank-list').textContent, /美元月均价/);
+  assert.equal(visible(), 10);
+  const weekly = load('/cheapest/?plan=kling-ai-standard-weekly');
+  assert.match(weekly.$('.rank-list').textContent, /美元周价/);
+  assert.match(weekly.$('[data-copy]').dataset.url, /plan=kling-ai-standard-weekly/);
 }
 for (const brand of ['chatgpt', 'claude']) {
   for (const prefix of ['', '/en']) {
@@ -155,4 +181,6 @@ for (const brand of ['chatgpt', 'claude']) {
   change('[data-store]', 'Web');
   assert.match($('tr[data-code]:not([hidden])').textContent, /\$20\.00/);
 }
-console.log('DOM checks passed: local links, search, filters, prices, comparisons and cost calculator.');
+console.log(
+  'DOM checks passed: local links, search, filters, prices, USD comparisons, regional lookup and rankings.',
+);

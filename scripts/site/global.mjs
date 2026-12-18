@@ -26,8 +26,7 @@ const price = (q) => (q ? `<b>${money(q.price)}</b><small>${e(q.channel)}</small
 const hubs = Object.entries(brands).map(([k, b]) => [`/${k}/`, b]);
 export const countryPath = (code) => `/country/${code.toLowerCase()}/`;
 export const featured = ['PH', 'JP', 'TR', 'US', 'BO', 'SG', 'IN', 'EG', 'MX', 'PK', 'NZ', 'PE'];
-export const regionPath = (code) => (featured.includes(code) ? countryPath(code) : `/regions/#${code}`);
-const regionLink = (q) => link(regionPath(q.code), q.region);
+const regionLink = (q) => link(countryPath(q.code), q.region);
 const countryNav = (regions) => links(featured.map((c) => [countryPath(c), regions.get(c)]));
 const sorted = (ps) => [...ps].sort((a, b) => best(a, 'US').price - best(b, 'US').price);
 const source = (k) => out(`https://www.hvoyai.com/official-plans/${k}/`, `禾维 AI · ${brands[k]} 价格明细`);
@@ -84,12 +83,12 @@ function lowTable(plans, limit) {
   });
   return table(['套餐', ...Array.from({ length: limit }, (_, i) => `第 ${i + 1} 低`)], rows, 'matrix');
 }
-export function matrix(plans, codes, regions, anchors = false) {
+export function matrix(plans, codes, regions) {
   return table(
     ['地区', ...plans.map((p) => p.name)],
     codes.map(
       (c) =>
-        `<tr${anchors ? ` id="${c}"` : ''}><th scope="row">${featured.includes(c) ? link(countryPath(c), regions.get(c)) : e(regions.get(c))}</th>${plans.map((p) => `<td>${price(best(p, c))}</td>`).join('')}</tr>`,
+        `<tr><th scope="row">${link(countryPath(c), regions.get(c))}</th>${plans.map((p) => `<td>${price(best(p, c))}</td>`).join('')}</tr>`,
     ),
     'matrix',
   );
@@ -224,35 +223,6 @@ export function globalPages({ offers, regions, globalDate, fxDate }) {
       );
     }
   }
-  page(
-    low,
-    low,
-    '全球 AI 订阅低价区排行',
-    '每个套餐单独排名，同一地区只保留较低报价。可按产品查看前五个地区，或点套餐名核对所有渠道。',
-    links(hubs.map(([path, b]) => [path + 'cheapest/', b + ' 低价区'])) +
-      section('各套餐月费最低的三个地区', lowTable(offers, 3) + dateNote, recharge) +
-      section('常查地区', countryNav(regions)),
-    globalDate,
-  );
-  const codes = [...regions.keys()].sort((a, b) => regions.get(a).localeCompare(regions.get(b), 'zh'));
-  page(
-    area,
-    area,
-    `全球 ${regions.size} 个地区的 AI 订阅月费`,
-    `按国家和地区查询 ${offers.length} 档订阅。每格显示当地最低人民币月费和对应渠道，缺少有效报价时留空标注。`,
-    links([['/price-index/', '全部国家及地区 · 美元价格与指数']]) +
-      countryNav(regions) +
-      section(
-        '地区价格总表',
-        `<div class="filters js"><label>查找地区 <input type="search" data-region-search placeholder="例如：日本、JP"></label>${select(
-          'regionplan',
-          '只看指定套餐',
-          offers.map((p, i) => [i + 1, p.name]),
-        )}<span role="status"></span></div>${matrix(offers, codes, regions, true)}${dateNote}`,
-      ) +
-      section('按套餐查看本地货币与税费', links(offers.map((p) => [p.path, p.name]))),
-    globalDate,
-  );
   for (const code of featured) {
     const name = regions.get(code),
       path = countryPath(code);

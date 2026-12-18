@@ -4,7 +4,7 @@ import { focusMarkets } from './benefits.mjs';
 import assert from 'node:assert/strict';
 import { countryPath } from './global.mjs';
 import { trend } from './trend.mjs';
-const fullName = (p) => (p.name.startsWith(p.product) ? p.name : `${p.product} ${p.name}`);
+import { marketPages, fullName, flag, planKey, planUrl } from './markets.mjs';
 const unit = (p) => (p.period === 'weekly' ? '周' : '月');
 export function atlasPages(data, trends, legacy) {
   assert(trends.currency === 'USD' && trends.day === data.day);
@@ -55,7 +55,7 @@ export function atlasPages(data, trends, legacy) {
         (q) =>
           `<tr data-price="${q.usd}" data-area="${q.code}" data-channel="${e(q.channel)}"><th scope="row">${link(countryPath(q.code), names.get(q.code))}</th><td>${channel(q.channel)}</td><td>${e(q.currency)} ${q.amount}</td><td><b>${money(q.usd)}</b> / ${unit(p)}</td><td>${p.us ? pct(q.usd / p.us.usd - 1) : '—'}</td><td>${e(q.fxDate)}</td></tr>`,
       );
-    const old = legacy.find((x) => x.id === p.id.split('/').slice(0, 2).join('-'));
+    const old = legacy.find((x) => x.id === planKey(p));
     const others = brands
       .get(p.brand)
       .filter((x) => x !== p)
@@ -76,7 +76,11 @@ export function atlasPages(data, trends, legacy) {
       '/',
       `${label} 美元价格走势与各地报价`,
       `${label} 覆盖 ${p.best.size} 个地区。${p.low ? `最低价为${names.get(p.low.code)} ${money(p.low.usd)}/${unit(p)}。` : '暂无可比较报价。'}${p.period === 'annual' ? '当地标价为年费，美元按月均价比较。' : ''}`,
-      trend(trends.plans[p.id]) +
+      links([
+        ['/cheapest/?plan=' + planKey(p), '查看低价地区排行 →'],
+        ['/compare/?plans=' + planKey(p), '与其他套餐对比 →'],
+      ]) +
+        trend(trends.plans[p.id]) +
         section(
           '各地渠道报价',
           filterTable(table(['地区', '渠道', '当地标价', '美元比价', '较美区', '汇率日期'], rows), filters) +
@@ -91,32 +95,43 @@ export function atlasPages(data, trends, legacy) {
     );
   }
   for (const r of markets) {
-    const rows = plans.flatMap((p) => {
-      const q = p.best.get(r.code);
-      return !q
-        ? []
-        : [
-            `<tr><th scope="row">${link(planUrl(p), fullName(p))}<small>${cycle[p.period]}</small></th><td>${channel(q.channel)}</td><td>${e(q.currency)} ${q.amount}</td><td><b>${money(q.usd)}</b> / ${unit(p)}</td><td>${p.us ? pct(q.usd / p.us.usd - 1) : '—'}</td></tr>`,
-          ];
+    const groups = [...brands.values()].map((group) => {
+      const rows = group.flatMap((p) => {
+        const q = p.best.get(r.code);
+        if (!q) return [];
+        return [
+          `<tr data-period="${p.period}"><th scope="row">${link(planUrl(p), p.name)}<small>${cycle[p.period]}</small></th><td><b>${money(q.usd)}</b> / ${unit(p)}<small>${e(q.currency)} ${q.amount}${p.period === 'annual' ? ' / 年' : ''}</small></td><td>${channel(q.channel)}</td><td>${p.us ? pct(q.usd / p.us.usd - 1) : '—'}</td></tr>`,
+        ];
+      });
+      const { brand, product } = group[0];
+      return {
+        rows,
+        html: rows.length
+          ? `<div class="local-product" data-product="${e(product)}"><div class="product-heading">${icons[brand] ? `<img width="26" height="26" src="${icons[brand]}" alt="">` : ''}<h2>${e(product)}</h2></div><table aria-label="${e(product)} 本地报价"><thead><tr><th>套餐</th><th>美元比价</th><th>渠道</th><th>较美区</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`
+          : '',
+      };
     });
+    const total = groups.reduce((n, g) => n + g.rows.length, 0);
     const related = Object.keys(focusMarkets).filter((k) => focusMarkets[k].includes(r.code));
     if (r.code === 'PH') related.push('gemini');
     page(
       countryPath(r.code),
-      '/price-index/',
+      '/regions/',
       `${r.zh} AI 订阅价格与指数走势`,
-      `${r.zh}有 ${rows.length} 档有效美元报价。${r.index === null ? `指数样本 ${r.count}/${basket.length}，暂不排名。` : `价格系数 ${r.index.toFixed(3)}，其中 ${r.cheaper} 档低于美区。`}`,
-      trend(trends.countries[r.code], true) +
-        section('本地最低美元价', table(['套餐', '渠道', '当地标价', '美元比价', '较美区'], rows) + basis) +
+      `${r.zh}有 ${total} 档有效美元报价。${r.index === null ? `指数样本 ${r.count}/${basket.length}，暂不排名。` : `价格系数 ${r.index.toFixed(3)}，其中 ${r.cheaper} 档低于美区。`}`,
+      `<div class="lookup-bar js"><input type="search" id="local-query" placeholder="搜索产品或套餐" aria-label="搜索产品或套餐"><select id="local-period" aria-label="计费周期"><option value="">全部周期</option><option value="monthly">月付</option><option value="annual">年付 · 月均</option><option value="weekly">周付</option></select><span role="status" id="local-count"></span>${link('#history', '查看指数走势 ↓')}</div>
+       <div class="grid local-list">${groups.map((g) => g.html).join('')}</div>${basis}<div id="history">${trend(trends.countries[r.code], true)}</div>` +
         links([
-          ['/price-index/', '全部国家和地区'],
+          ['/regions/', '切换地区'],
+          ['/compare/?region=' + r.code, '对比本地套餐'],
+          ['/price-index/', '国家价格指数'],
           ...related.map((k) => [countryPath(r.code) + k + '/', brands.get(k)[0].product + ' 人民币标价']),
         ]),
       data.day,
     );
   }
+  return marketPages(plans, markets, data.day);
 }
-const planUrl = (p) => `/usd/${p.id.split('/').slice(0, 2).join('/')}/`;
 const categories = {
   'AI 助手': [
     'chatgpt',
@@ -143,9 +158,6 @@ const icons = {
 };
 const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const channel = (c) => ({ web_direct: '官网直购', app_store: 'App Store' })[c] ?? e(c);
-const flag = (code) =>
-  `<span aria-hidden="true">${String.fromCodePoint(...[...code].map((c) => 127397 + c.charCodeAt(0)))}</span>`;
-
 const pct = (n) => (n < 0 ? '−' : n > 0 ? '+' : '') + Math.abs(n * 100).toFixed(1) + '%';
 const cycle = { monthly: '月付', annual: '年付', weekly: '周付' };
 function planRow(p, names) {

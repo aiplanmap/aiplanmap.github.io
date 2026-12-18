@@ -32,7 +32,7 @@ body {
   text-wrap: pretty;
 }
 .wrap {
-  width: min(1280px, 92%);
+  width: min(1560px, 92%);
   margin-inline: auto;
 }
 main {
@@ -208,33 +208,6 @@ nav a[aria-current] {
 section {
   margin-block: 40px;
 }
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(368px, 1fr);
-  gap: clamp(32px, 6vw, 100px);
-  align-items: center;
-  margin: 48px 0 36px;
-}
-.intro h1 {
-  font-size: clamp(34px, 3.3vw, 48px);
-}
-#search {
-  display: flex;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 5px;
-  margin-top: 24px;
-  background: white;
-}
-#search:focus-within {
-  border-color: var(--green);
-}
-#term {
-  flex: 1;
-  border: 0;
-  font-size: 16px;
-  min-height: 46px;
-}
 .primary,
 #selection a {
   background: var(--green);
@@ -246,49 +219,6 @@ section {
 #selection a:hover {
   background: var(--ink);
   color: var(--white);
-}
-#matches {
-  background: white;
-  max-height: 280px;
-  overflow: auto;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--line);
-}
-#matches a {
-  display: block;
-  padding: 10px 0;
-}
-aside {
-  background: white;
-  padding: 20px 24px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-aside > div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-aside > div:first-child {
-  padding-top: 0;
-  justify-content: space-between;
-}
-aside strong {
-  font-size: 17px;
-}
-aside span:first-child {
-  margin-right: auto;
-}
-aside b {
-  min-width: 90px;
-  font-size: 18px;
-  text-align: right;
-}
-aside small {
-  margin-top: 14px;
 }
 .links,
 .actions,
@@ -342,9 +272,7 @@ input {
   line-height: 42px;
 }
 .sheet,
-dl,
-.chooser,
-.calculator {
+dl {
   background: white;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -382,7 +310,7 @@ tr:target td {
 }
 .num,
 .summary th:nth-child(2),
-.summary:not(.coding) th:nth-child(4),
+.summary th:nth-child(4),
 .summary :last-child:is(th, td),
 .quotes th:nth-child(3) {
   text-align: right;
@@ -393,8 +321,7 @@ tr:target td {
   font-variant-numeric: tabular-nums;
 }
 .num b,
-td b,
-aside b {
+td b {
   font-size: 18px;
   white-space: nowrap;
   color: var(--price);
@@ -511,26 +438,6 @@ dd {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.chooser,
-.calculator {
-  padding: 24px;
-  margin-bottom: 16px;
-}
-.chooser .filters {
-  margin-top: 0;
-}
-.chooser .actions {
-  margin-bottom: 0;
-}
-.slots,
-.calculator {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.calculator {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 output {
   grid-column: 1/-1;
   padding: 18px;
@@ -633,22 +540,11 @@ html[lang='en'] .language {
     min-height: 48px;
     font-size: 15px;
   }
-  .coding td:nth-child(4),
-  .coding th:nth-child(4) {
-    display: none;
-  }
   html {
     scroll-padding-top: 110px;
   }
 }
 @media (max-width: 800px) {
-  .intro {
-    display: block;
-    margin: 32px 0;
-  }
-  aside {
-    display: none;
-  }
   .brand {
     font-size: 21px;
   }
@@ -678,18 +574,9 @@ html[lang='en'] .language {
   .summary td:first-child {
     width: auto;
   }
-  .slots,
-  .calculator {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .intro p {
-    font-size: 15px;
-  }
   .bar {
     gap: 8px;
   }
-  .chooser,
-  .calculator,
   dl {
     padding: 14px;
   }
@@ -759,9 +646,6 @@ html[lang='en'] .language {
   }
 }
 @media (max-width: 520px) {
-  .wrap {
-    width: 94%;
-  }
   nav {
     gap: 17px;
   }
@@ -802,9 +686,6 @@ html[lang='en'] .language {
   }
   .summary .num {
     min-width: 85px;
-  }
-  #term {
-    padding: 0 8px;
   }
   .primary {
     padding: 0 16px;

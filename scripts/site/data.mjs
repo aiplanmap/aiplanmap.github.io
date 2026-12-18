@@ -1,41 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { downloadSources } from '../exports.mjs';
-
 import assert from 'node:assert/strict';
-import {
-  loadCodingPlans,
-  monthlyCny,
-  firstMonthCny,
-  quotaLine,
-  STATUS_LABEL,
-  monthlyTokenQuota,
-  isEstimated,
-  loadRelayMedians,
-  relayForPlan,
-} from '../coding-plans.mjs';
 
 const base = 'https://www.hvoyai.com/__provider-price/official-ai-plans?version=2&product=';
 const products = ['chatgpt', 'gemini', 'claude'];
-const fileName = (k) =>
-  k === 'relay'
-    ? 'model-leaderboards.json'
-    : k === 'coding'
-      ? 'coding-plans.json'
-      : `official-plans-${k}.json`;
-export async function refresh(snapshot, relayDir) {
-  assert(snapshot || !relayDir, '使用本地报价时也需传入本地快照目录');
+const fileName = (k) => `official-plans-${k}.json`;
+export async function refresh(snapshot) {
   if (!snapshot) {
-    const [coding, relay] = await downloadSources(process.env.EXPORT_DATA_API_KEY);
-    const feeds = await Promise.all(products.map(async (product) => {
-      const response = await fetch(base + product, { signal: AbortSignal.timeout(30000) });
-      if (!response.ok) throw Error(`${product}: ${response.status}`);
-      return [product, await response.json()];
-    }));
+    const feeds = await Promise.all(
+      products.map(async (product) => {
+        const response = await fetch(base + product, { signal: AbortSignal.timeout(30000) });
+        if (!response.ok) throw Error(`${product}: ${response.status}`);
+        return [product, await response.json()];
+      }),
+    );
     snapshot = fs.mkdtempSync(path.join(os.tmpdir(), 'planmap-'));
     console.log('快照保存到', snapshot);
-    for (const [k, data] of [...feeds, ['coding', coding], ['relay', relay]]) {
+    for (const [k, data] of feeds) {
       const folder = path.join(snapshot, k);
       fs.mkdirSync(folder);
       fs.writeFileSync(path.join(folder, fileName(k)), JSON.stringify(data), { flag: 'wx' });
@@ -110,47 +92,6 @@ export async function refresh(snapshot, relayDir) {
   ];
   const order = (x) => (priority.includes(x.id) ? priority.indexOf(x.id) : priority.length);
   offers.sort((a, b) => order(a) - order(b));
-  const feed = loadCodingPlans(path.join(snapshot, 'coding'));
-  const relay = loadRelayMedians(relayDir || path.join(snapshot, 'relay'));
-  assert(relay.generatedAt && Object.keys(relay.bySlug).length, '缺少模型报价');
-  const types = {
-    coding_plan: 'Coding Plan',
-    token_plan: 'Token Plan',
-    hy_token_plan: 'Hy Token Plan',
-    m_plan: 'M Plan',
-  };
-  const coding = feed.sellers
-    .flatMap((s) =>
-      s.plans.map((p) => {
-        const fee = monthlyCny(p),
-          intro = firstMonthCny(p);
-        assert(types[p.productKey]);
-        const quota = monthlyTokenQuota(p);
-        const expiry = p.statusNote.match(/(?:ends on|through) (\d{4}-\d{2}-\d{2})/)?.[1];
-        const closed = /New sales stopped|Closed to new purchases/i.test(p.statusNote);
-        const status = closed ? '暂停新购' : STATUS_LABEL[p.status];
-        return {
-          id: p.slug,
-          seller: s.short,
-          brand: p.sellerKey,
-          type: types[p.productKey],
-          name: p.planName.replace(/ \(personal\)$/i, ''),
-          extra: p.planKey.includes('extra_bundle'),
-          status,
-          fee,
-          intro: intro !== fee && (!expiry || expiry >= feed.generatedAt) ? intro : null,
-          limit: quota ? quota.min / 1e6 : null,
-          estimated: quota ? isEstimated(quota) : false,
-          rates: relayForPlan(p, relay).map((r) => ({ name: r.name, n: r.n, median: r.median })),
-          models: p.modelsCovered,
-          quotas: p.includedQuota.map(quotaLine),
-          date: p.lastVerifiedAt,
-          url: safeUrl(p.sourceUrl),
-        };
-      }),
-    )
-    .sort((a, b) => b.date.localeCompare(a.date) || a.fee - b.fee);
-  assert(coding.length === feed.consumer.length && coding.length);
-  assert(new Set([...offers, ...coding].map((p) => p.id)).size === offers.length + coding.length);
-  return { offers, coding, excluded, codingDate: feed.generatedAt, relayDate: relay.generatedAt };
+  assert(new Set(offers.map((p) => p.id)).size === offers.length);
+  return { offers, excluded };
 }

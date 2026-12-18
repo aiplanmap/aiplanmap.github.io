@@ -6,8 +6,8 @@ import { origin } from './layout.mjs';
 function dates(text) {
   const prefix = 'window.planMap=';
   assert(text.startsWith(prefix) && text.trimEnd().endsWith(';'), 'Invalid catalog');
-  const { plans, codingDate, relayDate } = JSON.parse(text.trimEnd().slice(prefix.length, -1));
-  const result = { coding: codingDate, relay: relayDate };
+  const { plans } = JSON.parse(text.trimEnd().slice(prefix.length, -1));
+  const result = {};
   for (const brand of ['chatgpt', 'gemini', 'claude']) {
     const quotes = plans.filter(p => !p.seller && p.brand === brand).flatMap(p => p.quotes);
     for (const key of ['date', 'fx']) result[`${brand}.${key}`] = quotes.map(q => q[key]).sort().at(-1);

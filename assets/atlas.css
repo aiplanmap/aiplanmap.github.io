@@ -438,6 +438,479 @@ summary {
     width: 100%;
   }
 }
+/* Shared lookup tools: match the home gutters, keep the controls close to the prices. */
+.lookup .crumbs {
+  display: none;
+}
+.lookup .heading {
+  margin: 46px 0 26px;
+}
+.lookup h1 {
+  font-size: clamp(28px, 3.3vw, 46px);
+}
+.lookup-bar,
+.zone-nav,
+.shortcuts,
+.tool-actions,
+.result-heading,
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lookup-bar {
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+  gap: 16px 24px;
+}
+.lookup-bar input {
+  width: min(100%, 320px);
+}
+.lookup-bar select,
+.picker select {
+  min-height: 44px;
+  background: white;
+  width: 100%;
+  padding-inline: 10px;
+  border-color: #b5c7c0;
+}
+.lookup-bar > label {
+  min-width: min(100%, 255px);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.lookup-bar > a,
+.tool-actions,
+#place-count {
+  margin-left: auto;
+}
+.lookup-bar > a,
+.lookup .note a,
+.shortcuts a,
+.lookup .links a {
+  color: var(--green);
+}
+.lookup-bar > a,
+.lookup .note a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.zone-nav {
+  gap: 4px;
+}
+.zone-nav button {
+  padding: 0 14px;
+  font-size: 14px;
+}
+.zone-nav [aria-pressed='true'],
+.zone-nav [aria-pressed='true']:hover {
+  background: var(--green);
+  color: white;
+}
+.shortcuts {
+  margin: 16px 0 32px;
+  font-size: 14px;
+  gap: 4px 22px;
+}
+.shortcuts strong,
+.zone-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
+}
+.shortcuts a {
+  padding: 8px 0;
+}
+.directory h2 {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+.directory section {
+  margin-block: 30px 42px;
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  gap: 0 28px;
+  border-top: 1px solid var(--line);
+}
+.place {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 17px 6px;
+  overflow-wrap: anywhere;
+}
+.place > span:first-child {
+  font-size: 22px;
+}
+.place .code {
+  margin-left: 4px;
+}
+.place > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.place:hover,
+.place:target {
+  background: var(--mint);
+  text-decoration: none;
+}
+.local-list {
+  margin: 24px 0 30px;
+}
+.local-product {
+  min-width: 0;
+}
+.local-product .product-heading {
+  padding: 12px 0;
+}
+.local-product h2 {
+  font-size: 22px;
+}
+.local-product table {
+  table-layout: fixed;
+}
+.local-product th {
+  background: white;
+}
+.local-product tbody th {
+  color: var(--ink);
+}
+.local-product th:first-child {
+  width: 34%;
+}
+.local-product th:nth-child(2) {
+  width: 28%;
+}
+.local-product th:nth-child(3) {
+  width: 21%;
+}
+.local-product td b {
+  font-size: 15px;
+}
+.pickers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  min-width: 0;
+}
+.picker select {
+  text-overflow: ellipsis;
+}
+#ranking .picker {
+  width: min(100%, 620px);
+}
+#ranking {
+  align-items: end;
+}
+.tool-actions button:not(.primary),
+#more-ranks {
+  border: 1px solid var(--line);
+  color: var(--green);
+}
+.tool-actions .primary {
+  padding: 0 18px;
+}
+.result-heading {
+  margin: 32px 0 16px;
+  justify-content: space-between;
+}
+.result-heading h2 {
+  font-size: clamp(20px, 2vw, 26px);
+}
+.result-heading span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.lookup table {
+  table-layout: fixed;
+  font-size: 16px;
+}
+.lookup :is(th, td) {
+  text-align: left;
+  padding: 16px 14px;
+}
+.lookup th {
+  background: var(--paper);
+}
+.lookup tbody th {
+  background: white;
+}
+.lookup :is(th, td):first-child {
+  padding-left: 10px;
+}
+.lookup :is(th, td):last-child {
+  padding-right: 10px;
+}
+.lookup tbody tr:hover th {
+  background: var(--paper);
+}
+.lookup .rate {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.lookup .rate b {
+  font-size: 18px;
+}
+.side-by-side th:first-child {
+  width: 17%;
+}
+.side-by-side thead th:not(:first-child) {
+  font-size: 17px;
+  color: var(--ink);
+}
+.side-by-side .rate b {
+  font-size: clamp(20px, 2vw, 26px);
+}
+.rank-list th:first-child {
+  width: 7%;
+}
+.rank-list th:nth-child(2) {
+  width: 23%;
+}
+.rank-list :is(th, td):last-child {
+  text-align: right;
+}
+.rank-list tbody th {
+  font-family: var(--mono);
+}
+.rank-list tr:first-child > :is(td, th) {
+  background: var(--mint);
+}
+#more-ranks {
+  display: block;
+  margin: 24px auto;
+}
+.lookup .note {
+  margin-top: 24px;
+  line-height: 1.85;
+}
+@media (max-width: 1250px) {
+  .pickers .picker {
+    grid-template-columns: 1fr;
+  }
+  .lookup-bar {
+    gap: 12px;
+  }
+  .zone-nav button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .lookup-bar input {
+    flex: 1 1 240px;
+  }
+  .zone-nav {
+    order: 3;
+    width: 100%;
+  }
+  .lookup :is(th, td) {
+    padding: 12px 6px;
+    font-size: 14px;
+  }
+  .lookup .rate b {
+    font-size: 16px;
+  }
+  .rank-list th:first-child {
+    width: 9%;
+  }
+  .pickers {
+    gap: 12px;
+  }
+  .tool-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .lookup .heading {
+    margin: 28px 0 20px;
+  }
+  .lookup-bar input {
+    width: 100%;
+    min-width: 0;
+    flex-basis: 190px;
+  }
+  #local-period {
+    flex: 0 0 auto;
+  }
+  .lookup-bar > a {
+    margin-left: auto;
+  }
+  .lookup-bar input,
+  .lookup-bar select,
+  .picker select {
+    font-size: 16px;
+  }
+  .zone-nav {
+    gap: 2px;
+  }
+  .zone-nav button {
+    font-size: 13px;
+    padding: 0 9px;
+    min-height: 40px;
+  }
+  .shortcuts {
+    gap: 2px 16px;
+    margin: 8px 0 20px;
+  }
+  .directory section {
+    margin: 24px 0 32px;
+  }
+  .directory h2 {
+    font-size: 19px;
+  }
+  .directory .places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 10px;
+  }
+  .place {
+    gap: 7px;
+    font-size: 14px;
+    padding: 14px 0;
+    align-items: start;
+  }
+  .place > span:first-child {
+    font-size: 17px;
+  }
+  .place > span:last-child {
+    display: none;
+  }
+  .place small {
+    font-size: 11px;
+  }
+  .place .code {
+    margin: 0;
+    font-size: 11px;
+  }
+  .local-product td b {
+    font-size: 13px;
+  }
+  .local-product th:first-child {
+    width: 29%;
+  }
+  .local-product th:nth-child(2) {
+    width: 32%;
+  }
+  .local-product :is(th, td) {
+    font-size: 12px;
+    padding: 12px 3px;
+  }
+  .local-product .product-heading {
+    padding-top: 0;
+  }
+  .local-product h2 {
+    font-size: 19px;
+  }
+  .pickers {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+  .pickers .picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 8px;
+  }
+  .lookup-bar > label,
+  .tool-actions {
+    width: 100%;
+  }
+  .tool-actions {
+    justify-content: flex-end;
+  }
+  .result-heading {
+    gap: 4px;
+    margin: 24px 0 12px;
+  }
+  .result-heading span {
+    font-size: 13px;
+  }
+  .lookup .rate {
+    font-size: 11px;
+    white-space: normal;
+  }
+  .lookup .rate b {
+    font-size: 14px;
+    white-space: normal;
+  }
+  .lookup :is(th, td),
+  .lookup :is(th, td):is(:first-child, :last-child) {
+    font-size: 13px;
+    padding: 12px 4px;
+  }
+  .side-by-side thead th:not(:first-child) {
+    font-size: 14px;
+  }
+  .lookup .side-by-side {
+    display: block;
+  }
+  .side-by-side tr {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+  .side-by-side :is(thead, tbody) {
+    display: block;
+  }
+  .side-by-side tr th:first-child {
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 8px 4px 0;
+    border: 0;
+    font-size: 12px;
+  }
+  .side-by-side thead {
+    position: sticky;
+    top: 103px;
+    z-index: 1;
+    background: white;
+  }
+  .side-by-side thead tr th:first-child {
+    display: none;
+  }
+  .side-by-side tr td {
+    border-top: 0;
+    padding-top: 4px;
+  }
+  .rank-list .narrow {
+    display: block;
+  }
+  #ranking .picker {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 8px;
+  }
+  .rank-list tr > :is(:nth-child(4), :nth-child(5)) {
+    display: none;
+  }
+  .rank-list th:first-child {
+    width: 12%;
+  }
+  .rank-list th:nth-child(2) {
+    width: 32%;
+  }
+  .rank-list th:nth-child(3) {
+    width: 33%;
+  }
+  .rank-list .rate b {
+    font-size: 13px;
+  }
+  .rank-list .rate {
+    font-size: 10px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   button {
     transition: none;

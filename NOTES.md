@@ -2,7 +2,7 @@
 
 ## 美元价格与历史（2026-12-18）
 
-GitHub Pages 仅发布静态文件。数据库 `aiplanmap-prices` 已在 Cloudflare D1 初始化。除旧版 `EXPORT_DATA_API_KEY` 外，需在仓库 Settings → Secrets and variables → Actions 配置 `CLOUDFLARE_ACCOUNT_ID` 和仅限目标账户、具备 D1 Edit 权限的 `CLOUDFLARE_API_TOKEN`。不要上传本地 Wrangler OAuth 令牌。CI 按原时刻每天运行四次；若 D1 同步失败则停止构建，不以空数据发布。以下命令在仓库根目录执行：
+GitHub Pages 仅发布静态文件。数据库 `aiplanmap-prices` 已在 Cloudflare D1 初始化。需在仓库 Settings → Secrets and variables → Actions 配置 `CLOUDFLARE_ACCOUNT_ID` 和仅限目标账户、具备 D1 Edit 权限的 `CLOUDFLARE_API_TOKEN`。不要上传本地 Wrangler OAuth 令牌。CI 按原时刻每天运行四次；若 D1 同步失败则停止构建，不以空数据发布。以下命令在仓库根目录执行：
 
 ```sh
 node scripts/site/build.mjs --offline    # 直接使用仓库展示快照，离线重建
@@ -25,25 +25,27 @@ SELECT day, currency, amount, net, usd_rate, usd FROM usd_history
 WHERE plan='chatgpt/plus-monthly/monthly' AND code='PH' AND channel='web_direct' ORDER BY day;
 ```
 
-## 兼容原有人民币标价、套餐指南及编程套餐页面
+## 地区查价、套餐对比和低价排行（2026-12-18）
 
-在线同步前，在仓库 Settings → Secrets and variables → Actions 添加 `EXPORT_DATA_API_KEY`（只填密钥，不含 `Bearer ` 前缀）。本地同步使用同名环境变量。只有同步步骤接收密钥；缺少密钥或下载失败即停止，离线构建不需要密钥。 编程套餐与模型报价须为同一批次，三个官方订阅接口不携带密钥。
+中文站沿用首页 92% / 最大 1560px 的布局。`markets.mjs` 按洲组织地区入口；国家页按产品分组。`/compare/` 与 `/cheapest/` 按需加载 `assets/market-prices.js`，取同一份美元快照中每档每地区最便宜的有效渠道。分享参数沿用 `?kind=global&plans=chatgpt-plus-monthly,claude-pro-monthly&region=PH`，单档排行使用 `?plan=chatgpt-plus-monthly`。年付与月付按月均价比较；周付与月付不算差价。
+
+`/calculator/`、`/plan/` 全部子页及三个国内编程对比页已下架。发布不再需要 `EXPORT_DATA_API_KEY`，不再拉取编程计划和中转报价。`assets/catalog.js` 仅保留三家人民币参考页和中英文指南所需的公开报价。
 
 2026-12-12 起，根目录是 GitHub Pages 正式静态文件，不再把旧版 `dist/` 复制到站点。`v2/` 是本地保留的第一版单页草稿，不参与发布。以下命令在仓库根目录运行，正式构建使用 Node.js 22，无第三方运行时依赖：
 
 ```sh
 node scripts/site/build.mjs --check     # 只读校验所有页面与目录数据
 node scripts/site/build.mjs --offline   # 修改模板后用 assets/catalog.js 离线重建
-node scripts/site/build.mjs --refresh   # 先运行上方 archive.mjs 同步，再刷新原有三个公开接口和两个鉴权接口
+node scripts/site/build.mjs --refresh   # 先运行上方 archive.mjs 同步，再刷新原有三个公开接口
 ```
 
-`--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`、`coding/coding-plans.json` 和 `relay/model-leaderboards.json`；第二个参数可另指定模型报价目录。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。
+`--refresh` 也可传入原始快照目录，其下为 `{chatgpt,gemini,claude}/official-plans-产品名.json`。下载或校验失败则不写页面。若上游移除已收录产品，须先决定旧 URL 如何承接，生成器不会静默删除。站群搜索库只用于选题和排序判断，不是价格源，不随网站发布。
 
-正式发布：Settings → Pages → Source 选择 **GitHub Actions**，不要并行从分支发布。`.github/workflows/pages.yml` 在 `main` 推送、手动运行及每天北京时间 09:21、13:21、17:21、21:21 刷新五份数据。`node scripts/site/check-freshness.mjs` 对照线上目录核对三家报价、汇率、编程套餐和中转报价日期，回退即停止，过期在 Actions 中告警。只部署验证后的 `dist/`，包含站点验证文件和旧地区入口，不回写仓库。发布后核对首页、站点地图和目录摘要。
+正式发布：Settings → Pages → Source 选择 **GitHub Actions**，不要并行从分支发布。`.github/workflows/pages.yml` 在 `main` 推送、手动运行及每天北京时间 09:21、13:21、17:21、21:21 刷新美元报价与三家公开参考数据。`node scripts/site/check-freshness.mjs` 对照线上目录核对三家报价和汇率日期，回退即停止，过期在 Actions 中告警。只部署验证后的 `dist/`，包含站点验证文件和旧地区入口，不回写仓库。发布后核对首页、站点地图和目录摘要。
 
-- `scripts/site/data.mjs` 验证当地月度标价与汇率一致，过滤过期和无效报价。编程套餐的标价、核验日、估算额度、首月优惠和暂停新购状态分别处理。
-- `layout.mjs` 负责页面框架，`global.mjs`、`coding.mjs`、`tools.mjs` 负责栏目。保持独立 URL 与相对内链；搜索、筛选、自由对比及计算器由 `assets/site.js` 增强。`assets/site.css` 使用 #096b50 主色、#f6f8fa 底色、苹方/微软雅黑和等宽金额。标识为 `favicon.svg` 及 `assets/` 中的 LobeHub Icons（MIT，见 LICENSE.txt）。
-- 站点验收：`--check` 检查旧站 URL、内链、锚点、报价、估算提示、结构化数据与生成结果；另可用 jsdom 26 运行 `node scripts/site/interactions.test.cjs`。本地 `python3 -m http.server 8080 --bind 127.0.0.1` 后访问 http://127.0.0.1:8080/ 。统计仅在正式域名加载。
+- `scripts/site/data.mjs` 验证当地月度标价与汇率一致，过滤过期和无效报价。
+- `layout.mjs` 负责页面框架，`atlas.mjs`、`markets.mjs`、`global.mjs`、`tools.mjs` 负责栏目。保持独立 URL 与相对内链；搜索、筛选、自由对比和排行由 `assets/atlas.js`、`assets/markets.js` 与 `assets/site.js` 增强。`assets/site.css` 使用 #096b50 主色、#f6f8fa 底色、苹方/微软雅黑和等宽金额。标识为 `favicon.svg` 及 `assets/` 中的 LobeHub Icons（MIT，见 LICENSE.txt）。
+- 站点验收：`--check` 检查旧站 URL、内链、锚点、报价、结构化数据与生成结果；另可用 jsdom 26 运行 `node scripts/site/interactions.test.cjs`。本地 `python3 -m http.server 8080 --bind 127.0.0.1` 后访问 http://127.0.0.1:8080/ 。统计仅在正式域名加载。
 
 ---
 

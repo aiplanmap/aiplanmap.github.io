@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Check authenticated downloads and USD pricing
-        run: node --test scripts/exports.test.mjs scripts/site/guides.test.mjs scripts/site/history.test.mjs
+      - name: Check subscription data and USD pricing
+        run: node --test scripts/site/guides.test.mjs scripts/site/history.test.mjs
       - name: Install Cloudflare CLI
         if: ${{ !inputs.archived_usd }}
         run: npm install --global wrangler@4.176.0 --ignore-scripts --no-fund --no-audit
@@ -46,9 +46,8 @@ jobs:
             node scripts/site/check-d1-access.mjs
             exit 1
           }
-      - name: Refresh official plans and authenticated exports
+      - name: Refresh public subscription prices
         env:
-          EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY }}
           USE_ARCHIVED_USD: ${{ inputs.archived_usd }}
         run: node scripts/site/build.mjs --refresh
       - name: Validate the catalog and generated pages
@@ -63,7 +62,7 @@ jobs:
           rsync -a --exclude='/.price-history/' --exclude='/scripts/' --exclude='/dist/' --exclude='/v2/' --exclude='/node_modules/' --exclude='/.git*/' --include='*/' --include='index.html' --exclude='*' ./ dist/
           cp favicon.svg og-image.svg styles.css robots.txt sitemap.xml llms.txt BingSiteAuth.xml ByteDanceVerify.html dist/
           cd dist
-          echo "digest=$(sha256sum index.html sitemap.xml assets/catalog.js | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "digest=$(sha256sum index.html sitemap.xml assets/catalog.js assets/market-prices.js | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -86,7 +85,7 @@ jobs:
         run: |
           set -eo pipefail
           for attempt in {1..8}; do
-            if actual=$(for file in index.html sitemap.xml assets/catalog.js; do
+            if actual=$(for file in index.html sitemap.xml assets/catalog.js assets/market-prices.js; do
               curl -fsSL --max-time 15 "https://aiplanmap.github.io/${file#index.html}?check=$GITHUB_RUN_ID-$attempt" | sha256sum | sed "s|  -$|  $file|" || exit 1
             done | sha256sum | cut -d' ' -f1) && [[ "$actual" == "$EXPECTED" ]]; then
               echo "Verified AIPlanMap $actual"
