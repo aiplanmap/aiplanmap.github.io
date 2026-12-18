@@ -35,7 +35,10 @@ jobs:
         run: |
           : "${CLOUDFLARE_API_TOKEN:?Configure a D1 Edit token in Actions secrets}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Configure the Cloudflare account ID in Actions secrets}"
-          node scripts/site/archive.mjs --remote --refresh
+          node scripts/site/archive.mjs --remote --refresh || {
+            node scripts/site/check-d1-access.mjs
+            exit 1
+          }
       - name: Refresh official plans and authenticated exports
         env:
           EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY }}

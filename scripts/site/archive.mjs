@@ -33,11 +33,12 @@ export function localDatabase(file = ':memory:') {
 }
 
 function remoteDatabase() {
-  // Wrangler handles both local OAuth and the Actions secret, never a browser token.
+  // Resolve the binding locally instead of asking the API to look up a database by name.
+  const config = fileURLToPath(new URL('wrangler.json', import.meta.url));
   function execute(args) {
     const stdout = execFileSync(
       'wrangler',
-      ['d1', 'execute', 'aiplanmap-prices', '--remote', '--json', ...args],
+      ['d1', 'execute', 'PRICES', '--config', config, '--remote', '--json', ...args],
       {
         encoding: 'utf8',
         maxBuffer: 64 * 1024 * 1024,

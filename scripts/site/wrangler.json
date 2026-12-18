@@ -1,0 +1,9 @@
+{
+  "d1_databases": [
+    {
+      "binding": "PRICES",
+      "database_name": "aiplanmap-prices",
+      "database_id": "3cf197c7-e8cc-45f9-bb84-eefe7a1312fb"
+    }
+  ]
+}
